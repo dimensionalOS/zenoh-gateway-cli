@@ -5557,9 +5557,9 @@ dependencies = [
 
 [[package]]
 name = "zenoh-gateway"
-version = "0.5.40"
+version = "0.5.42"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fc8daf57053e34adb92dd53e2b7516888db9ee8fb511c7e1e7be195ec169d34b"
+checksum = "b79f9dc19a3386b0f29b8256c01009560d230e41950ba04f988ef8ed983cc50c"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5590,7 +5590,7 @@ dependencies = [
 
 [[package]]
 name = "zenoh-gateway-cli"
-version = "0.5.4"
+version = "0.5.5"
 dependencies = [
  "anyhow",
  "clap",

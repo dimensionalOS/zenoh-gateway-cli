@@ -201,7 +201,7 @@ rec {
           }
           {
             name = "zerocopy";
-            packageId = "zerocopy";
+            packageId = "zerocopy 0.8.63";
             usesDefaultFeatures = false;
             features = [ "simd" ];
           }
@@ -476,11 +476,34 @@ rec {
         };
         resolvedDefaultFeatures = [ "default" "std" ];
       };
+      "ar_archive_writer" = rec {
+        crateName = "ar_archive_writer";
+        version = "0.5.3";
+        edition = "2024";
+        sha256 = "1dhjwdapx0ydx38r7aj8w4rqmdhxs1xl2zp8xala0h11zzg5ikbk";
+        dependencies = [
+          {
+            name = "object";
+            packageId = "object";
+            usesDefaultFeatures = false;
+            features = [ "std" "read" ];
+          }
+        ];
+        devDependencies = [
+          {
+            name = "object";
+            packageId = "object";
+            usesDefaultFeatures = false;
+            features = [ "write" "xcoff" ];
+          }
+        ];
+
+      };
       "arbitrary" = rec {
         crateName = "arbitrary";
-        version = "1.4.2";
+        version = "1.5.0";
         edition = "2021";
-        sha256 = "1wcbi4x7i3lzcrkjda4810nqv03lpmvfhb0a85xrq1mbqjikdl63";
+        sha256 = "1v8a080p8z746w8pi7lggaa5791qpk1i9mb313sj2cy3gk4jmiiv";
         authors = [
           "The Rust-Fuzz Project Developers"
           "Nick Fitzgerald <fitzgen@gmail.com>"
@@ -496,9 +519,9 @@ rec {
       };
       "arc-swap" = rec {
         crateName = "arc-swap";
-        version = "1.9.2";
+        version = "1.9.5";
         edition = "2018";
-        sha256 = "02w1n3kiz02ml6is3biqia4bgxcf7dml2m9mrd2v3w5f9nzc0jf0";
+        sha256 = "199jy040f53mq2a2mr13i2l8vjqa68yv781p7pl6v7r0a5fjp8l4";
         libName = "arc_swap";
         authors = [
           "Michal 'vorner' Vaner <vorner@vorner.cz>"
@@ -510,6 +533,7 @@ rec {
           }
         ];
         features = {
+          "internal-test-strategies" = [ "rwlock-strategy" ];
           "serde" = [ "dep:serde" ];
         };
       };
@@ -810,6 +834,16 @@ rec {
         ];
 
       };
+      "assert_matches" = rec {
+        crateName = "assert_matches";
+        version = "1.5.0";
+        edition = "2015";
+        sha256 = "1a9b3p9vy0msylyr2022sk5flid37ini1dxji5l3vwxsvw4xcd4v";
+        authors = [
+          "Murarth <murarth@gmail.com>"
+        ];
+
+      };
       "async-broadcast" = rec {
         crateName = "async-broadcast";
         version = "0.7.2";
@@ -899,7 +933,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             usesDefaultFeatures = false;
             features = [ "clone-impls" "full" "parsing" "printing" "proc-macro" "visit-mut" ];
           }
@@ -919,6 +953,54 @@ rec {
         features = {
           "portable-atomic" = [ "dep:portable-atomic" ];
         };
+      };
+      "atomig" = rec {
+        crateName = "atomig";
+        version = "0.4.3";
+        edition = "2021";
+        sha256 = "0qwqky8p5y72bs2z6m0v311d18y4g3xq7qi50d2wdxc9pgs423yd";
+        authors = [
+          "Lukas Kalbertodt <lukas.kalbertodt@gmail.com>"
+        ];
+        dependencies = [
+          {
+            name = "atomig-macro";
+            packageId = "atomig-macro";
+            optional = true;
+          }
+        ];
+        features = {
+          "atomig-macro" = [ "dep:atomig-macro" ];
+          "derive" = [ "atomig-macro" ];
+          "serde" = [ "dep:serde" ];
+        };
+        resolvedDefaultFeatures = [ "atomig-macro" "derive" ];
+      };
+      "atomig-macro" = rec {
+        crateName = "atomig-macro";
+        version = "0.4.0";
+        edition = "2021";
+        sha256 = "1xd4nm7k61j5as71kmjzvvxakrpi4g66lgynwy6mh85r0sx8vja9";
+        procMacro = true;
+        libName = "atomig_macro";
+        authors = [
+          "Lukas Kalbertodt <lukas.kalbertodt@gmail.com>"
+        ];
+        dependencies = [
+          {
+            name = "proc-macro2";
+            packageId = "proc-macro2";
+          }
+          {
+            name = "quote";
+            packageId = "quote";
+          }
+          {
+            name = "syn";
+            packageId = "syn 2.0.119";
+          }
+        ];
+
       };
       "autocfg" = rec {
         crateName = "autocfg";
@@ -1616,7 +1698,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             usesDefaultFeatures = false;
             features = [ "clone-impls" "derive" "full" "parsing" "printing" "proc-macro" ];
           }
@@ -1683,9 +1765,9 @@ rec {
       };
       "cc" = rec {
         crateName = "cc";
-        version = "1.5.1";
+        version = "1.11.1";
         edition = "2021";
-        sha256 = "0h70pg4050i16fp5v62wqxj0h8ajzvagrwz7bvdj33pfji8i8q7k";
+        sha256 = "0mgicvynjmz4xan2nbdi1dr62pjqb9kikml0j21qq3zzdw9aiwjg";
         dependencies = [
           {
             name = "find-msvc-tools";
@@ -2005,7 +2087,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             features = [ "full" ];
           }
         ];
@@ -2032,9 +2114,9 @@ rec {
       };
       "combine" = rec {
         crateName = "combine";
-        version = "4.6.8";
+        version = "4.6.9";
         edition = "2018";
-        sha256 = "0ppwzwdmszpan9ybx1myc6ldg5zih2sazf9idckdxrh9gn9j1hyg";
+        sha256 = "14izj50knw6rgl6ky3903k43pnl6qjgyw4d30n6ljdb4jykfnmj3";
         authors = [
           "Markus Westerlind <marwes91@gmail.com>"
         ];
@@ -2117,9 +2199,9 @@ rec {
       };
       "const_format" = rec {
         crateName = "const_format";
-        version = "0.2.36";
+        version = "0.2.37";
         edition = "2021";
-        sha256 = "07ncczs8yndga2f8p4386c827l4fxwzl0pbwp7ijnhcsmlbsd0a4";
+        sha256 = "0m04hhk72casbbqixqg4xm6a86spl0saci1mj9cqci35d56wppm3";
         authors = [
           "rodrimati1992 <rodrimatt1985@gmail.com>"
         ];
@@ -2156,9 +2238,9 @@ rec {
       };
       "const_format_proc_macros" = rec {
         crateName = "const_format_proc_macros";
-        version = "0.2.34";
+        version = "0.2.37";
         edition = "2021";
-        sha256 = "0i3pxxcl4xvwq4mlfg3csb4j0n6v0mhj07p6yk0vlvdirznc4mqx";
+        sha256 = "0ndn186d13yv97fbry163bacz9mz0j66hnyb11pm0hm6d415f6wl";
         procMacro = true;
         authors = [
           "rodrimati1992 <rodrimatt1985@gmail.com>"
@@ -2330,9 +2412,9 @@ rec {
       };
       "crc32c" = rec {
         crateName = "crc32c";
-        version = "0.6.8";
+        version = "0.6.9";
         edition = "2018";
-        sha256 = "0iwyr3jivcnhylczqgk1rkpp9b46r25vi5dj1y7il29dc8hsyirs";
+        sha256 = "1jy6n5j6zdw8ia0vwi87nmk0k1fii0qd8d8aiwp8bvi3chbjl4vz";
         authors = [
           "Zack Owens"
         ];
@@ -2346,9 +2428,9 @@ rec {
       };
       "crc32fast" = rec {
         crateName = "crc32fast";
-        version = "1.5.2";
+        version = "1.5.4";
         edition = "2021";
-        sha256 = "0y0f955n2hr5a8rd9nw9sr23nhjc42ddx3bjc47dnlmqssgpk9q1";
+        sha256 = "017g8wq37261s7i21v2p7wacl8pr3p4why0d9dfd2dskdm0x75sz";
         authors = [
           "Sam Rijs <srijs@airpost.net>"
           "Alex Crichton <alex@alexcrichton.com>"
@@ -2622,7 +2704,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             features = [ "full" "extra-traits" ];
           }
         ];
@@ -2653,7 +2735,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
           }
         ];
 
@@ -2669,80 +2751,6 @@ rec {
           "std" = [ "alloc" ];
         };
         resolvedDefaultFeatures = [ "alloc" "default" "std" ];
-      };
-      "defmt" = rec {
-        crateName = "defmt";
-        version = "1.1.1";
-        edition = "2021";
-        links = "defmt";
-        sha256 = "1lc8xlfj700xqjmvp7n9hhc1czgpaqkq960iqw6d5fwk9zz3p5g2";
-        authors = [
-          "The Knurling-rs developers"
-        ];
-        dependencies = [
-          {
-            name = "bitflags";
-            packageId = "bitflags 1.3.2";
-          }
-          {
-            name = "defmt-macros";
-            packageId = "defmt-macros";
-          }
-        ];
-        features = {
-          "unstable-test" = [ "defmt-macros/unstable-test" ];
-        };
-        resolvedDefaultFeatures = [ "alloc" ];
-      };
-      "defmt-macros" = rec {
-        crateName = "defmt-macros";
-        version = "1.1.1";
-        edition = "2021";
-        sha256 = "1s2zkcbaj1l306ph1n1gsfm6vzc2sah4acl1qc6pw4x2ghpcgnds";
-        procMacro = true;
-        libName = "defmt_macros";
-        authors = [
-          "The Knurling-rs developers"
-        ];
-        dependencies = [
-          {
-            name = "defmt-parser";
-            packageId = "defmt-parser";
-          }
-          {
-            name = "proc-macro2";
-            packageId = "proc-macro2";
-          }
-          {
-            name = "quote";
-            packageId = "quote";
-          }
-          {
-            name = "syn";
-            packageId = "syn 2.0.119";
-            features = [ "full" "extra-traits" ];
-          }
-        ];
-        features = {
-        };
-      };
-      "defmt-parser" = rec {
-        crateName = "defmt-parser";
-        version = "1.0.0";
-        edition = "2021";
-        sha256 = "0gpfky9sssil5qfaix5wxcwiqk7snszhl5gq3vcwkrxjncs07mhh";
-        libName = "defmt_parser";
-        authors = [
-          "The Knurling-rs developers"
-        ];
-        dependencies = [
-          {
-            name = "thiserror";
-            packageId = "thiserror 2.0.21";
-          }
-        ];
-        features = {
-        };
       };
       "der" = rec {
         crateName = "der";
@@ -2881,9 +2889,9 @@ rec {
       };
       "deranged" = rec {
         crateName = "deranged";
-        version = "0.5.8";
-        edition = "2021";
-        sha256 = "0711df3w16vx80k55ivkwzwswziinj4dz05xci3rvmn15g615n3w";
+        version = "0.5.9";
+        edition = "2024";
+        sha256 = "13nj445c8frp617vx84g1m5yp1gg63sg09gscbf907xdw8nfg7cy";
         authors = [
           "Jacob Pratt <jacob@jhpratt.dev>"
         ];
@@ -3023,7 +3031,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
           }
         ];
         features = {
@@ -3044,9 +3052,9 @@ rec {
       };
       "either" = rec {
         crateName = "either";
-        version = "1.18.0";
+        version = "1.19.0";
         edition = "2021";
-        sha256 = "0d7dx31sf8rakcgp63070ngb2vkjynrni866pnx879pawndgnai5";
+        sha256 = "1gjq21g0sgk5ylpj85zafcinwhh3jj91i6drhb4278vw2v17370f";
         features = {
           "default" = [ "std" ];
           "serde" = [ "dep:serde" ];
@@ -3172,9 +3180,9 @@ rec {
       };
       "equivalent" = rec {
         crateName = "equivalent";
-        version = "1.0.2";
+        version = "1.0.3";
         edition = "2015";
-        sha256 = "03swzqznragy8n0x31lqc78g2af054jwivp7lkrbrc0khz74lyl7";
+        sha256 = "09nqddaa84mix3vil6r02jlmya3qypi4j45dhzb8yphf83ap9l80";
 
       };
       "errno" = rec {
@@ -3351,17 +3359,17 @@ rec {
       };
       "find-msvc-tools" = rec {
         crateName = "find-msvc-tools";
-        version = "0.1.14";
+        version = "0.1.15";
         edition = "2021";
-        sha256 = "112ljldlv150fpl8xr2jl5czg51k3kdfn6cy5fqdsvkl14sgpp5f";
+        sha256 = "0j5sh4lb7g8xh6kd67s0vz037ah5hlp9f2rbgbg9f41rqmf92rhw";
         libName = "find_msvc_tools";
 
       };
       "fixedbitset" = rec {
         crateName = "fixedbitset";
-        version = "0.5.7";
+        version = "0.5.9";
         edition = "2021";
-        sha256 = "16fd3v9d2cms2vddf9xhlm56sz4j0zgrk3d2h6v1l7hx760lwrqx";
+        sha256 = "0xf1ip8a870acgz03jp5h6gfiqrbdlslsgim51wnsf68bisyq1ar";
         authors = [
           "bluss"
         ];
@@ -3372,9 +3380,9 @@ rec {
       };
       "flate2" = rec {
         crateName = "flate2";
-        version = "1.1.10";
+        version = "1.1.11";
         edition = "2018";
-        sha256 = "1jvd2cl8j5hyf8imi62y1x7gwzz1hajirni0801yxhds1qp4wqvf";
+        sha256 = "1i44w2j9sw5lqvkrw0d0d3dnn84zrz3nzlsyyrq6wr3b68l4jvb2";
         authors = [
           "Alex Crichton <alex@alexcrichton.com>"
           "Josh Triplett <josh@joshtriplett.org>"
@@ -3672,7 +3680,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             features = [ "full" ];
           }
         ];
@@ -4448,9 +4456,9 @@ rec {
       };
       "hyper" = rec {
         crateName = "hyper";
-        version = "1.11.1";
+        version = "1.12.0";
         edition = "2021";
-        sha256 = "0hxyikj5livhmw5q3x3ifyhphh1g2cjsc32nsg1jcyhflpx03d97";
+        sha256 = "173wg6msakx4lha6hxm9z0i1h3bw34q8fk0x57b7flf9li6k4gic";
         authors = [
           "Sean McArthur <sean@seanmonstar.com>"
         ];
@@ -4463,11 +4471,6 @@ rec {
           {
             name = "bytes";
             packageId = "bytes";
-          }
-          {
-            name = "futures-channel";
-            packageId = "futures-channel";
-            optional = true;
           }
           {
             name = "futures-core";
@@ -4521,11 +4524,6 @@ rec {
         ];
         devDependencies = [
           {
-            name = "futures-channel";
-            packageId = "futures-channel";
-            features = [ "sink" ];
-          }
-          {
             name = "pin-project-lite";
             packageId = "pin-project-lite";
           }
@@ -4539,7 +4537,7 @@ rec {
           "client" = [ "dep:want" "dep:pin-project-lite" "dep:smallvec" ];
           "ffi" = [ "dep:http-body-util" "dep:futures-util" ];
           "full" = [ "client" "http1" "http2" "server" ];
-          "http1" = [ "dep:atomic-waker" "dep:futures-channel" "dep:futures-core" "dep:httparse" "dep:itoa" ];
+          "http1" = [ "dep:atomic-waker" "dep:futures-core" "dep:httparse" "dep:itoa" ];
           "http2" = [ "dep:atomic-waker" "dep:futures-channel" "dep:futures-core" "dep:h2" ];
           "server" = [ "dep:httpdate" "dep:pin-project-lite" "dep:smallvec" ];
           "tracing" = [ "dep:tracing" ];
@@ -4588,7 +4586,7 @@ rec {
           }
           {
             name = "webpki-roots";
-            packageId = "webpki-roots 1.0.9";
+            packageId = "webpki-roots";
             optional = true;
           }
         ];
@@ -4832,9 +4830,9 @@ rec {
       };
       "icu_collections" = rec {
         crateName = "icu_collections";
-        version = "2.3.0";
+        version = "2.4.0";
         edition = "2024";
-        sha256 = "04x59h6vdq0cnpippim1nr471ivlsnnn470sj1d5v864h48d4s7s";
+        sha256 = "1p85w6wf2bfyv1ffbgzln8n440nczv8kw9k3iknhy56kl110l2gy";
         authors = [
           "The ICU4X Project Developers"
         ];
@@ -4882,9 +4880,9 @@ rec {
       };
       "icu_locale_core" = rec {
         crateName = "icu_locale_core";
-        version = "2.3.0";
+        version = "2.4.0";
         edition = "2024";
-        sha256 = "1sqdj16wwl7h9y6r7j394av4kpdb7zryz9h169ffwbm9imc2hvnm";
+        sha256 = "1h44m6jbiff814wpllybb93010nhlb7l28acvk82hrbwq5brpli5";
         authors = [
           "The ICU4X Project Developers"
         ];
@@ -4934,9 +4932,9 @@ rec {
       };
       "icu_normalizer" = rec {
         crateName = "icu_normalizer";
-        version = "2.3.0";
+        version = "2.4.0";
         edition = "2024";
-        sha256 = "0vv43ixk2wmbxrx7kl33cwkhx1wdyb1q3pa18qkyshan4dgwzy8j";
+        sha256 = "16f5hzppvfl136p72ikfdpblljnqjilan8vzzs3mq83g9263njj0";
         authors = [
           "The ICU4X Project Developers"
         ];
@@ -4988,9 +4986,9 @@ rec {
       };
       "icu_normalizer_data" = rec {
         crateName = "icu_normalizer_data";
-        version = "2.3.0";
+        version = "2.4.0";
         edition = "2024";
-        sha256 = "1811h0ppb7lwq1q2492p5x6lcmlwmhbmkf69fhyvzcz0scgdlqqm";
+        sha256 = "1g4cir7jji6wlv98rkmrqv5a3jz9n46f5jd0gyizfhblzf5hiw10";
         authors = [
           "The ICU4X Project Developers"
         ];
@@ -4998,9 +4996,9 @@ rec {
       };
       "icu_properties" = rec {
         crateName = "icu_properties";
-        version = "2.3.0";
+        version = "2.4.0";
         edition = "2024";
-        sha256 = "0j51hi8qgf0l6a7qzvnwsc61598w2fpnsklicld6ci9immva4z3y";
+        sha256 = "17rpgbrwk5963yaqizl2xq3przhxdi1qdgwqz1y8y5an3jckva1f";
         authors = [
           "The ICU4X Project Developers"
         ];
@@ -5059,9 +5057,9 @@ rec {
       };
       "icu_properties_data" = rec {
         crateName = "icu_properties_data";
-        version = "2.3.0";
+        version = "2.4.0";
         edition = "2024";
-        sha256 = "1akw1gp5rcaiz377xzsnkx8f92qax4kh3lfn9y4rcjj6q4wg1475";
+        sha256 = "1kyzmmgm1jqlfcpqr3nc0wqvnhz7a21khq81wlzicayhhapjk3xr";
         authors = [
           "The ICU4X Project Developers"
         ];
@@ -5069,9 +5067,9 @@ rec {
       };
       "icu_provider" = rec {
         crateName = "icu_provider";
-        version = "2.3.1";
+        version = "2.4.0";
         edition = "2024";
-        sha256 = "0wrydhwprwgyka3r3sw6276syjnlw6fpqr2zsm2srvxv7afvnyyj";
+        sha256 = "05458rwq7bnw05z1b7dfiyda0wdr56rr0481izp8ii9naqqrjc21";
         authors = [
           "The ICU4X Project Developers"
         ];
@@ -5418,9 +5416,9 @@ rec {
       };
       "itoa" = rec {
         crateName = "itoa";
-        version = "1.0.18";
+        version = "1.0.19";
         edition = "2021";
-        sha256 = "10jnd1vpfkb8kj38rlkn2a6k02afvj3qmw054dfpzagrpl6achlg";
+        sha256 = "1m44ca6ihrapjhlfy1vn4zj207qyhizbv0c1iwgnr6ksc575gl9v";
         authors = [
           "David Tolnay <dtolnay@gmail.com>"
         ];
@@ -5430,18 +5428,13 @@ rec {
       };
       "jiff" = rec {
         crateName = "jiff";
-        version = "0.2.37";
+        version = "0.2.41";
         edition = "2021";
-        sha256 = "1nxgdj2wajw9ml8fcc2zq858k6v9618m22864vh6sy885zvvmc8a";
+        sha256 = "0fk2f7bx4qmckg1jarhyqhglh42nslkk8bl50628zb2rmkpxrvzw";
         authors = [
           "Andrew Gallant <jamslam@gmail.com>"
         ];
         dependencies = [
-          {
-            name = "defmt";
-            packageId = "defmt";
-            optional = true;
-          }
           {
             name = "jiff-core";
             packageId = "jiff-core";
@@ -5502,7 +5495,7 @@ rec {
           }
         ];
         features = {
-          "alloc" = [ "jcore/alloc" "serde_core?/alloc" "portable-atomic-util/alloc" "defmt?/alloc" ];
+          "alloc" = [ "jcore/alloc" "serde_core?/alloc" "portable-atomic-util/alloc" ];
           "arbitrary" = [ "dep:arbitrary" "jcore/arbitrary" "std" ];
           "default" = [ "std" "tz-system" "tz-fat" "tzdb-bundle-platform" "tzdb-zoneinfo" "tzdb-concatenated" "perf-inline" ];
           "defmt" = [ "dep:defmt" "jcore/defmt" ];
@@ -5523,19 +5516,14 @@ rec {
       };
       "jiff-core" = rec {
         crateName = "jiff-core";
-        version = "0.1.1";
+        version = "0.1.4";
         edition = "2021";
-        sha256 = "130jqxlbrmll1ahvm9lwr06grmzpmnx5wc6j0n8crkiw0ivgwljy";
+        sha256 = "1ah82m7wwlix48jm8ics33mg9y9ipn0pcrqxd0f8vs0fvch418kp";
         libName = "jiff_core";
         authors = [
           "Andrew Gallant <jamslam@gmail.com>"
         ];
         dependencies = [
-          {
-            name = "defmt";
-            packageId = "defmt";
-            optional = true;
-          }
           {
             name = "log";
             packageId = "log";
@@ -5544,7 +5532,6 @@ rec {
           }
         ];
         features = {
-          "alloc" = [ "defmt?/alloc" ];
           "arbitrary" = [ "dep:arbitrary" "std" ];
           "default" = [ "std" "tz-fat" ];
           "defmt" = [ "dep:defmt" ];
@@ -5555,9 +5542,9 @@ rec {
       };
       "jiff-static" = rec {
         crateName = "jiff-static";
-        version = "0.2.37";
+        version = "0.2.41";
         edition = "2021";
-        sha256 = "04kjdzg4h4wy38ghm91qva7xg4glr65120c74bk7mmka26hni0ip";
+        sha256 = "1p9l684906xb1py56jabk7m6i5y8x8iwibglzg43w2741jdxygi0";
         procMacro = true;
         libName = "jiff_static";
         authors = [
@@ -5589,9 +5576,9 @@ rec {
       };
       "jiff-tzdb" = rec {
         crateName = "jiff-tzdb";
-        version = "0.1.8";
+        version = "0.1.9";
         edition = "2021";
-        sha256 = "07hl9sgzfb9as1x0n5bjk1qxishzcriapy9xa481y8xd6acx6aql";
+        sha256 = "19rd52w3il7603xln19s5yvz113dyrvmlpj4b63qdbkb1h3pg0zs";
         libName = "jiff_tzdb";
         libPath = "lib.rs";
         authors = [
@@ -5785,9 +5772,9 @@ rec {
       };
       "js-sys" = rec {
         crateName = "js-sys";
-        version = "0.3.106";
+        version = "0.3.107";
         edition = "2021";
-        sha256 = "1icwmpjw54lb7vg5926k5y4y5jbiih0zxhwgjwnzn475v90xk0vq";
+        sha256 = "0fjdb084avbdxqb6n14lzszwn91wg88npasfym7bz2q9ahhrvh4d";
         libName = "js_sys";
         authors = [
           "The wasm-bindgen Developers"
@@ -6463,9 +6450,9 @@ rec {
       };
       "libc" = rec {
         crateName = "libc";
-        version = "0.2.189";
+        version = "0.2.191";
         edition = "2021";
-        sha256 = "1whjfs375vlng2q6yrbzs73cvp5lm3w1n2gfqajb2vgf7zg3xbry";
+        sha256 = "02i4j7pjh129y92rijaia4576131fa2xjsii1dc3c1fnlv4qgkb5";
         features = {
           "default" = [ "std" ];
           "rustc-dep-of-std" = [ "align" "rustc-std-workspace-core" ];
@@ -6637,9 +6624,9 @@ rec {
       };
       "log" = rec {
         crateName = "log";
-        version = "0.4.34";
+        version = "0.4.35";
         edition = "2021";
-        sha256 = "1ihkzn0m33ab79fcl4mkb04n5iwqzbxzyw7l7hazqkffaqzbvy7r";
+        sha256 = "0p002750b2hab9bnlxxrvk5g9dvyaf23kiy39s6wsi6s29nzh5ax";
         authors = [
           "The Rust Project Developers"
         ];
@@ -6660,6 +6647,28 @@ rec {
         };
         resolvedDefaultFeatures = [ "alloc" "std" ];
       };
+      "lru" = rec {
+        crateName = "lru";
+        version = "0.16.4";
+        edition = "2015";
+        sha256 = "0fgg35wrpfdrkv9hcabkg92g3sv4867g1rir7ay9lq1zs3ayhrkz";
+        authors = [
+          "Jerome Froelich <jeromefroelic@hotmail.com>"
+        ];
+        dependencies = [
+          {
+            name = "hashbrown";
+            packageId = "hashbrown 0.16.1";
+            optional = true;
+          }
+        ];
+        features = {
+          "default" = [ "hashbrown" ];
+          "hashbrown" = [ "dep:hashbrown" ];
+          "nightly" = [ "hashbrown" "hashbrown/nightly" ];
+        };
+        resolvedDefaultFeatures = [ "default" "hashbrown" ];
+      };
       "lru-slab" = rec {
         crateName = "lru-slab";
         version = "0.1.3";
@@ -6673,9 +6682,9 @@ rec {
       };
       "lz4_flex" = rec {
         crateName = "lz4_flex";
-        version = "0.11.6";
-        edition = "2021";
-        sha256 = "0jl5q4jfhldjd8d0adcxxjnidm64zgr150h9q7h2aydbxv75wgrp";
+        version = "0.10.0";
+        edition = "2018";
+        sha256 = "10sgbj93sagbl0ngzqvnlkldzbfz5vnzr7fry8sgssy299cp534b";
         authors = [
           "Pascal Seitz <pascal.seitz@gmail.com>"
           "Arthur Silva <arthurprs@gmail.com>"
@@ -6687,14 +6696,13 @@ rec {
             packageId = "twox-hash";
             optional = true;
             usesDefaultFeatures = false;
-            features = [ "xxhash32" ];
           }
         ];
         features = {
-          "default" = [ "std" "safe-encode" "safe-decode" "frame" "checked-decode" ];
+          "default" = [ "std" "safe-encode" "safe-decode" "frame" ];
           "frame" = [ "std" "dep:twox-hash" ];
         };
-        resolvedDefaultFeatures = [ "checked-decode" "default" "frame" "safe-decode" "safe-encode" "std" ];
+        resolvedDefaultFeatures = [ "default" "frame" "safe-decode" "safe-encode" "std" ];
       };
       "matchers" = rec {
         crateName = "matchers";
@@ -6826,9 +6834,9 @@ rec {
       };
       "mime" = rec {
         crateName = "mime";
-        version = "0.3.17";
+        version = "0.3.18";
         edition = "2015";
-        sha256 = "16hkibgvb9klh0w0jk5crr5xv90l3wlf77ggymzjmvl1818vnxv8";
+        sha256 = "18dzfqp5gaza7lg8qqpq1xh83zw79b1al3zryaacy5w1krd8z16m";
         authors = [
           "Sean McArthur <sean@seanmonstar.com>"
         ];
@@ -6947,9 +6955,9 @@ rec {
       };
       "mio" = rec {
         crateName = "mio";
-        version = "1.2.3";
+        version = "1.2.4";
         edition = "2021";
-        sha256 = "1n5ryp7j5fga38z7php5yy9k7ia24rp6cl9gm27zwar6khz4862b";
+        sha256 = "1vl6px9zy0pwhlwnw3cknsqyzkg8bcpiwiq4cgicf2fwgywfv20p";
         authors = [
           "Carl Lerche <me@carllerche.com>"
           "Thomas de Zeeuw <thomasdezeeuw@gmail.com>"
@@ -7067,6 +7075,11 @@ rec {
         ];
         dependencies = [
           {
+            name = "jobserver";
+            packageId = "jobserver";
+            optional = true;
+          }
+          {
             name = "log";
             packageId = "log";
           }
@@ -7075,6 +7088,7 @@ rec {
           "jobserver" = [ "dep:jobserver" ];
           "parallel" = [ "jobserver" ];
         };
+        resolvedDefaultFeatures = [ "jobserver" "parallel" ];
       };
       "new_debug_unreachable" = rec {
         crateName = "new_debug_unreachable";
@@ -7640,6 +7654,39 @@ rec {
         ];
 
       };
+      "object" = rec {
+        crateName = "object";
+        version = "0.39.1";
+        edition = "2018";
+        sha256 = "16vkcaamik55jd9f04g73hvgsm5w636gb4w06x3nafvsih4nqnif";
+        dependencies = [
+          {
+            name = "memchr";
+            packageId = "memchr";
+            usesDefaultFeatures = false;
+          }
+        ];
+        features = {
+          "all" = [ "read" "write" "build" "std" "compression" "wasm" ];
+          "alloc" = [ "dep:alloc" ];
+          "build" = [ "build_core" "write_std" "elf" ];
+          "build_core" = [ "read_core" "write_core" ];
+          "compression" = [ "dep:flate2" "dep:ruzstd" "std" ];
+          "core" = [ "dep:core" ];
+          "default" = [ "read" "compression" ];
+          "doc" = [ "all" ];
+          "pe" = [ "coff" ];
+          "read" = [ "read_core" "archive" "coff" "elf" "macho" "pe" "xcoff" ];
+          "rustc-dep-of-std" = [ "core" "alloc" "memchr/rustc-dep-of-std" ];
+          "std" = [ "memchr/std" ];
+          "unstable-all" = [ "all" "unstable" ];
+          "wasm" = [ "dep:wasmparser" ];
+          "write" = [ "write_std" "coff" "elf" "macho" "pe" "xcoff" ];
+          "write_core" = [ "dep:crc32fast" "dep:indexmap" "dep:hashbrown" ];
+          "write_std" = [ "write_core" "std" "indexmap?/std" "crc32fast?/std" ];
+        };
+        resolvedDefaultFeatures = [ "archive" "coff" "elf" "macho" "pe" "read" "read_core" "std" "xcoff" ];
+      };
       "oid-registry 0.7.1" = rec {
         crateName = "oid-registry";
         version = "0.7.1";
@@ -7712,9 +7759,9 @@ rec {
       };
       "openh264" = rec {
         crateName = "openh264";
-        version = "0.9.8";
+        version = "0.9.9";
         edition = "2024";
-        sha256 = "022sfnkwsar2fllsal64kmwwq8nr00k6q1h1vlfm172z1cd0gjgw";
+        sha256 = "1zvb42kmvr5ghl281r9vxrsmilhfbdzdxlj5bjzjg0q8k3s12i75";
         authors = [
           "Ralf Biedert <rb@xr.io>"
         ];
@@ -7738,9 +7785,9 @@ rec {
       };
       "openh264-sys2" = rec {
         crateName = "openh264-sys2";
-        version = "0.9.8";
+        version = "0.9.9";
         edition = "2024";
-        sha256 = "0w7x080rngwz9rclgzlrgl6j29722dyghykk4v9x84ywraj2knka";
+        sha256 = "0sh8525pm6qckc8lhg765m5rkdiv03qbd7j4r5ni4km87pamnks1";
         libName = "openh264_sys2";
         authors = [
           "Ralf Biedert <rb@xr.io>"
@@ -7772,9 +7819,9 @@ rec {
       };
       "openssl-probe" = rec {
         crateName = "openssl-probe";
-        version = "0.2.1";
+        version = "0.2.2";
         edition = "2021";
-        sha256 = "1gpwpb7smfhkscwvbri8xzbab39wcnby1jgz1s49vf1aqgsdx1vw";
+        sha256 = "1c90103d6q2qqf2ihgd9dxhczi8kk97bg52fnzb2y4sl2x0nn0vy";
         libName = "openssl_probe";
         authors = [
           "Alex Crichton <alex@alexcrichton.com>"
@@ -7990,9 +8037,9 @@ rec {
       };
       "pest" = rec {
         crateName = "pest";
-        version = "2.9.2";
+        version = "2.9.5";
         edition = "2021";
-        sha256 = "1a11k95dyrpfrn2ql5lprdh4k31k4hksg83w67vfdlps62iarls5";
+        sha256 = "0q3nkmv7947j750m63adihzynqn8mn6g096rdsriq0066lapbnx8";
         authors = [
           "Dragoș Tiselice <dragostiselice@gmail.com>"
         ];
@@ -8000,6 +8047,11 @@ rec {
           {
             name = "memchr";
             packageId = "memchr";
+            optional = true;
+          }
+          {
+            name = "pest_stack_guard";
+            packageId = "pest_stack_guard";
             optional = true;
           }
           {
@@ -8013,15 +8065,16 @@ rec {
           "memchr" = [ "dep:memchr" ];
           "miette-error" = [ "std" "pretty-print" "dep:miette" ];
           "pretty-print" = [ "dep:serde" "dep:serde_json" ];
-          "std" = [ "ucd-trie/std" ];
+          "stack-guard" = [ "std" "pest_stack_guard/stack-guard" ];
+          "std" = [ "ucd-trie/std" "dep:pest_stack_guard" ];
         };
         resolvedDefaultFeatures = [ "default" "memchr" "std" ];
       };
       "pest_derive" = rec {
         crateName = "pest_derive";
-        version = "2.9.2";
+        version = "2.9.5";
         edition = "2021";
-        sha256 = "1ky22vlsbqha1jhx5l31d95gm8l54va38b9zmmr2wjicgxan0jr8";
+        sha256 = "1d1kv4khnw50xgb57v5n679618spmjps052jgnv68mmk3zhigai0";
         procMacro = true;
         authors = [
           "Dragoș Tiselice <dragostiselice@gmail.com>"
@@ -8047,9 +8100,9 @@ rec {
       };
       "pest_generator" = rec {
         crateName = "pest_generator";
-        version = "2.9.2";
+        version = "2.9.5";
         edition = "2021";
-        sha256 = "029igkh6nsw62bn4325gkjm5c3lf4bjqbkv8jblrwc0ml441z78x";
+        sha256 = "17gyswbjnzdh1z5sz4fq6jzv8mdv21jk2cmjnbzcnk7lrjpwavk2";
         authors = [
           "Dragoș Tiselice <dragostiselice@gmail.com>"
         ];
@@ -8073,7 +8126,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 2.0.119";
+            packageId = "syn 3.0.10";
           }
         ];
         features = {
@@ -8085,9 +8138,9 @@ rec {
       };
       "pest_meta" = rec {
         crateName = "pest_meta";
-        version = "2.9.2";
+        version = "2.9.5";
         edition = "2021";
-        sha256 = "1jxd8gbm328lsl3m0z2b1pq9ri60h4f7122i189k5jpwkwdbm4zd";
+        sha256 = "0p8gf9lm82b887s7n2il8r0rja95khala9w3hs0v1hb5m9n5px5k";
         authors = [
           "Dragoș Tiselice <dragostiselice@gmail.com>"
         ];
@@ -8100,6 +8153,90 @@ rec {
         features = {
         };
         resolvedDefaultFeatures = [ "default" ];
+      };
+      "pest_stack_guard" = rec {
+        crateName = "pest_stack_guard";
+        version = "1.0.1";
+        edition = "2021";
+        sha256 = "0f9lff1gsw9rrvl87j34kajrqgrhdz15jb2kh85qz2s1si7ibils";
+        authors = [
+          "Tomas Tauber <me@tomtau.be>"
+        ];
+        dependencies = [
+          {
+            name = "psm";
+            packageId = "psm";
+            optional = true;
+          }
+          {
+            name = "psm";
+            packageId = "psm";
+            target = { target, features }: (target.name == "aarch64-apple-darwin");
+          }
+          {
+            name = "psm";
+            packageId = "psm";
+            target = { target, features }: (target.name == "aarch64-pc-windows-msvc");
+          }
+          {
+            name = "psm";
+            packageId = "psm";
+            target = { target, features }: (target.name == "aarch64-unknown-linux-gnu");
+          }
+          {
+            name = "psm";
+            packageId = "psm";
+            target = { target, features }: (target.name == "x86_64-apple-darwin");
+          }
+          {
+            name = "psm";
+            packageId = "psm";
+            target = { target, features }: (target.name == "x86_64-pc-windows-msvc");
+          }
+          {
+            name = "psm";
+            packageId = "psm";
+            target = { target, features }: (target.name == "x86_64-unknown-linux-gnu");
+          }
+          {
+            name = "stacker";
+            packageId = "stacker";
+            optional = true;
+          }
+          {
+            name = "stacker";
+            packageId = "stacker";
+            target = { target, features }: (target.name == "aarch64-apple-darwin");
+          }
+          {
+            name = "stacker";
+            packageId = "stacker";
+            target = { target, features }: (target.name == "aarch64-pc-windows-msvc");
+          }
+          {
+            name = "stacker";
+            packageId = "stacker";
+            target = { target, features }: (target.name == "aarch64-unknown-linux-gnu");
+          }
+          {
+            name = "stacker";
+            packageId = "stacker";
+            target = { target, features }: (target.name == "x86_64-apple-darwin");
+          }
+          {
+            name = "stacker";
+            packageId = "stacker";
+            target = { target, features }: (target.name == "x86_64-pc-windows-msvc");
+          }
+          {
+            name = "stacker";
+            packageId = "stacker";
+            target = { target, features }: (target.name == "x86_64-unknown-linux-gnu");
+          }
+        ];
+        features = {
+          "stack-guard" = [ "dep:stacker" "dep:psm" ];
+        };
       };
       "petgraph" = rec {
         crateName = "petgraph";
@@ -8542,9 +8679,9 @@ rec {
       };
       "powerfmt" = rec {
         crateName = "powerfmt";
-        version = "0.2.0";
+        version = "0.2.1";
         edition = "2021";
-        sha256 = "14ckj2xdpkhv3h6l5sdmb9f1d57z8hbfpdldjc2vl5givq2y77j3";
+        sha256 = "0n293rvnpisjmxdqhq6zmrvcdql7j1c4zrcy5053vrv5x6wr8qsa";
         authors = [
           "Jacob Pratt <jacob@jhpratt.dev>"
         ];
@@ -8566,7 +8703,7 @@ rec {
         dependencies = [
           {
             name = "zerocopy";
-            packageId = "zerocopy";
+            packageId = "zerocopy 0.8.63";
             features = [ "simd" ];
           }
         ];
@@ -8672,6 +8809,26 @@ rec {
         features = {
         };
       };
+      "psm" = rec {
+        crateName = "psm";
+        version = "0.1.32";
+        edition = "2021";
+        sha256 = "08m67yndaikwq8kviipphi50lfb25ph7j3gp4w3rffz6k52h7kad";
+        authors = [
+          "Simonas Kazlauskas <psm@kazlauskas.me>"
+        ];
+        buildDependencies = [
+          {
+            name = "ar_archive_writer";
+            packageId = "ar_archive_writer";
+          }
+          {
+            name = "cc";
+            packageId = "cc";
+          }
+        ];
+
+      };
       "ptr_meta" = rec {
         crateName = "ptr_meta";
         version = "0.3.2";
@@ -8719,7 +8876,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             usesDefaultFeatures = false;
             features = [ "clone-impls" "derive" "full" "parsing" "printing" "proc-macro" ];
           }
@@ -8950,7 +9107,7 @@ rec {
           "rustls-log" = [ "rustls?/logging" ];
           "rustls-ring" = [ "dep:rustls" "rustls?/ring" "ring" ];
         };
-        resolvedDefaultFeatures = [ "bloom" "log" "platform-verifier" "ring" "rustls-ring" ];
+        resolvedDefaultFeatures = [ "bloom" "default" "log" "platform-verifier" "ring" "rustls-ring" ];
       };
       "quinn-udp 0.5.16" = rec {
         crateName = "quinn-udp";
@@ -9362,6 +9519,84 @@ rec {
           "serde" = [ "dep:serde" ];
         };
       };
+      "rav1d" = rec {
+        crateName = "rav1d";
+        version = "1.1.0";
+        edition = "2021";
+        sha256 = "1vf96sdrilv50a8bwa0w2kz0zkp9qlfjq9wbkzf4kgg7smhg0chr";
+        libPath = "lib.rs";type = [ "staticlib" "rlib" ];
+        authors = [
+          "Rav1d Developers"
+          "Prossimo"
+        ];
+        dependencies = [
+          {
+            name = "assert_matches";
+            packageId = "assert_matches";
+          }
+          {
+            name = "atomig";
+            packageId = "atomig";
+            features = [ "derive" ];
+          }
+          {
+            name = "bitflags";
+            packageId = "bitflags 2.13.2";
+          }
+          {
+            name = "cfg-if";
+            packageId = "cfg-if";
+          }
+          {
+            name = "libc";
+            packageId = "libc";
+          }
+          {
+            name = "parking_lot";
+            packageId = "parking_lot";
+          }
+          {
+            name = "paste";
+            packageId = "paste";
+          }
+          {
+            name = "raw-cpuid";
+            packageId = "raw-cpuid";
+          }
+          {
+            name = "strum";
+            packageId = "strum";
+            features = [ "derive" ];
+          }
+          {
+            name = "to_method";
+            packageId = "to_method";
+          }
+          {
+            name = "zerocopy";
+            packageId = "zerocopy 0.7.35";
+            features = [ "derive" ];
+          }
+        ];
+        buildDependencies = [
+          {
+            name = "cc";
+            packageId = "cc";
+          }
+          {
+            name = "nasm-rs";
+            packageId = "nasm-rs";
+            features = [ "parallel" ];
+          }
+        ];
+        features = {
+          "asm_arm64_dotprod" = [ "asm" ];
+          "asm_arm64_i8mm" = [ "asm" ];
+          "asm_arm64_sve2" = [ "asm" ];
+          "default" = [ "asm" "asm_arm64_dotprod" "asm_arm64_i8mm" "asm_arm64_sve2" "bitdepth_8" "bitdepth_16" ];
+        };
+        resolvedDefaultFeatures = [ "bitdepth_8" ];
+      };
       "rav1e" = rec {
         crateName = "rav1e";
         version = "0.8.1";
@@ -9545,6 +9780,33 @@ rec {
         };
         resolvedDefaultFeatures = [ "threading" ];
       };
+      "raw-cpuid" = rec {
+        crateName = "raw-cpuid";
+        version = "11.6.0";
+        edition = "2018";
+        crateBin = [];
+        sha256 = "11j1lmrjqqnc43bxkrz0xai1g9piw3z9aap53qsj8cnpb7fd1329";
+        libName = "raw_cpuid";
+        authors = [
+          "Gerd Zellweger <mail@gerdzellweger.com>"
+        ];
+        dependencies = [
+          {
+            name = "bitflags";
+            packageId = "bitflags 2.13.2";
+          }
+        ];
+        features = {
+          "clap" = [ "dep:clap" ];
+          "cli" = [ "display" "clap" ];
+          "display" = [ "std" "termimad" "serde_json" "serialize" ];
+          "serde" = [ "dep:serde" ];
+          "serde_derive" = [ "dep:serde_derive" ];
+          "serde_json" = [ "dep:serde_json" ];
+          "serialize" = [ "serde" "serde_derive" ];
+          "termimad" = [ "dep:termimad" ];
+        };
+      };
       "rayon" = rec {
         crateName = "rayon";
         version = "1.12.0";
@@ -9633,7 +9895,7 @@ rec {
           "x509-parser" = [ "dep:x509-parser" ];
           "zeroize" = [ "dep:zeroize" ];
         };
-        resolvedDefaultFeatures = [ "crypto" "pem" "ring" ];
+        resolvedDefaultFeatures = [ "crypto" "default" "pem" "ring" ];
       };
       "redox_syscall" = rec {
         crateName = "redox_syscall";
@@ -9724,7 +9986,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
           }
         ];
 
@@ -10066,7 +10328,7 @@ rec {
           }
           {
             name = "webpki-roots";
-            packageId = "webpki-roots 1.0.9";
+            packageId = "webpki-roots";
             optional = true;
             target = { target, features }: (!("wasm32" == target."arch" or null));
           }
@@ -10351,7 +10613,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             usesDefaultFeatures = false;
             features = [ "clone-impls" "derive" "parsing" "printing" "proc-macro" ];
           }
@@ -10362,9 +10624,9 @@ rec {
       };
       "ron" = rec {
         crateName = "ron";
-        version = "0.11.0";
+        version = "0.12.3";
         edition = "2021";
-        sha256 = "0s6l0hlkxkk31iq6z4y4cy68szyy5dx7ffai4qd1yilyr06082fv";
+        sha256 = "1byflg4fn78h9rzk3j0bzdk45cryd72h5y2nxacl5wlgq6bzxcwp";
         authors = [
           "Christopher Durham <cad97@cad97.com>"
           "Dzmitry Malyshau <kvarkus@gmail.com>"
@@ -10372,12 +10634,6 @@ rec {
           "Juniper Tyree <juniper.tyree@helsinki.fi>"
         ];
         dependencies = [
-          {
-            name = "base64";
-            packageId = "base64 0.22.1";
-            usesDefaultFeatures = false;
-            features = [ "alloc" ];
-          }
           {
             name = "bitflags";
             packageId = "bitflags 2.13.2";
@@ -10393,6 +10649,11 @@ rec {
           {
             name = "serde_derive";
             packageId = "serde_derive";
+            usesDefaultFeatures = false;
+          }
+          {
+            name = "typeid";
+            packageId = "typeid";
             usesDefaultFeatures = false;
           }
           {
@@ -10520,9 +10781,9 @@ rec {
       };
       "rtc-crypto" = rec {
         crateName = "rtc-crypto";
-        version = "0.21.0";
+        version = "0.21.1";
         edition = "2024";
-        sha256 = "0ac8qifngg6v71zw18yvzp85ym74z0ch0hz03mxwdjqq1mrsc2nw";
+        sha256 = "1wxalr5xsla6ksfn5ms8p6868nbcx423l7zvkmrjc5i7ha3a4kj0";
         libName = "rtc_crypto";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -10589,9 +10850,9 @@ rec {
       };
       "rtc-dtls" = rec {
         crateName = "rtc-dtls";
-        version = "0.21.0";
+        version = "0.21.1";
         edition = "2024";
-        sha256 = "1ybzq6v7x232cs6lwlg4ri0bgkrnil78sq71z0zcyq1yy4wfcpxh";
+        sha256 = "0znrxgkwf1r38nmxa75qxscmf1rpiqxrn62jil0n3bvcgmvfabqa";
         libName = "rtc_dtls";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -10664,9 +10925,9 @@ rec {
       };
       "rtc-ice" = rec {
         crateName = "rtc-ice";
-        version = "0.21.0";
+        version = "0.21.1";
         edition = "2024";
-        sha256 = "1wx5zdn3y3yqn8bj2kmw2wlfl69w1mk912xblbqb7z91hz2pqhsg";
+        sha256 = "1afs3ax26qmylpnjwp0w4ssgclrfp35zhcpjj9b2w2qjpvqq9689";
         libName = "rtc_ice";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -10735,9 +10996,9 @@ rec {
       };
       "rtc-interceptor" = rec {
         crateName = "rtc-interceptor";
-        version = "0.21.0";
+        version = "0.21.1";
         edition = "2024";
-        sha256 = "18x39m1v8l1s8kd0z4sf3qvlyw0d8prhsy2jh62ggfcf1628975q";
+        sha256 = "1kv4vw324r7pbll0d383c6aa5cl3kxn2m4mvd4znxkxasy2xzrs3";
         libName = "rtc_interceptor";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -10776,9 +11037,9 @@ rec {
       };
       "rtc-mdns" = rec {
         crateName = "rtc-mdns";
-        version = "0.21.0";
+        version = "0.21.1";
         edition = "2024";
-        sha256 = "0ik0lg6bkjjlk6668glibhdfims5j7qy2jiif4yq7i7k3fs2zi6s";
+        sha256 = "03asidx9xa8d31hy7xvhk6r320sjv5crvzqasy0yy6s1zp5c6snq";
         libName = "rtc_mdns";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -10813,9 +11074,9 @@ rec {
       };
       "rtc-media" = rec {
         crateName = "rtc-media";
-        version = "0.21.0";
+        version = "0.21.1";
         edition = "2024";
-        sha256 = "18857n4jx8wf4zrl7hbx0jwdv52grkzfi7fqpyqj8dkbw885293r";
+        sha256 = "1afrz404z22hz6zhf2gmdhd890b9q4kdn4x62vmyylpz5anl0s57";
         libName = "rtc_media";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -10853,9 +11114,9 @@ rec {
       };
       "rtc-rtcp" = rec {
         crateName = "rtc-rtcp";
-        version = "0.21.0";
+        version = "0.21.1";
         edition = "2024";
-        sha256 = "0ixn3m5kxwwc68hglj6cskmrf4qb6wb4mi3zxg3adsr67zdc6325";
+        sha256 = "1hh1bvyxywidvlj75kzhh3fksi8w1k1qs364cc1mb3mnpmcs4nj8";
         libName = "rtc_rtcp";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -10877,9 +11138,9 @@ rec {
       };
       "rtc-rtp" = rec {
         crateName = "rtc-rtp";
-        version = "0.21.0";
+        version = "0.21.1";
         edition = "2024";
-        sha256 = "1z9wyn6n53ll8nw7dyynhs6rp3896p21djbx0hd9xrqjqhmkhsmc";
+        sha256 = "0idl5js0p4v05ch2cp9fxsa6aqm39b7vb4rska4rl4r7d4k0yr1a";
         libName = "rtc_rtp";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -10914,9 +11175,9 @@ rec {
       };
       "rtc-sdp" = rec {
         crateName = "rtc-sdp";
-        version = "0.21.0";
+        version = "0.21.1";
         edition = "2024";
-        sha256 = "0dq3z7sl2gvqbfb2wiik0gjr55l8v8qmkyq5pgg12fbimcyyd7d5";
+        sha256 = "07rdggx86dhq1ff7vk29hd7lxvkp86rrxhaf6xgh93lp0vmb2sfd";
         libName = "rtc_sdp";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -10941,9 +11202,9 @@ rec {
       };
       "rtc-shared" = rec {
         crateName = "rtc-shared";
-        version = "0.21.0";
+        version = "0.21.1";
         edition = "2024";
-        sha256 = "1vli2q882vzjbfb404cbgm4kqp4ghksibx4kw0acivm0j4z2rlr4";
+        sha256 = "0yv55ghz488k3id0mkm2r2bzywc33f4xpv04pmkksvdcjqbyhl0j";
         libName = "rtc_shared";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -11000,9 +11261,9 @@ rec {
       };
       "rtc-stun" = rec {
         crateName = "rtc-stun";
-        version = "0.21.0";
+        version = "0.21.1";
         edition = "2024";
-        sha256 = "1va10qibn9s2ln72sfjykh90mxvs6rgjri0y2sici3b75g2cy19g";
+        sha256 = "1d3380gl87k153awx43b33f8yvj7zbjzwk6jvqvza03r1g3yan8y";
         libName = "rtc_stun";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -11058,9 +11319,9 @@ rec {
       };
       "rtc-turn" = rec {
         crateName = "rtc-turn";
-        version = "0.21.0";
+        version = "0.21.1";
         edition = "2024";
-        sha256 = "0wrs20zyjh9a75gsyfxwmdmlxy7p7z63f191n27hax5gnbqw8y3v";
+        sha256 = "0znisgmkgmk2j39z2lmj0fcba0z9qm8caywlwjjs7xbdd6h7hc65";
         libName = "rtc_turn";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -11153,9 +11414,9 @@ rec {
       };
       "rustls" = rec {
         crateName = "rustls";
-        version = "0.23.45";
+        version = "0.23.46";
         edition = "2021";
-        sha256 = "0d6n90q52x5cjyxb6bwcnf9hwg6yb31cwr63rk8n5yfjqwqxfh8d";
+        sha256 = "1pwg7i8drr70374amj96952cils9mpwyijd5rx1mqdp9q3c3pqa8";
         dependencies = [
           {
             name = "log";
@@ -11181,7 +11442,7 @@ rec {
           }
           {
             name = "rustls-webpki";
-            packageId = "rustls-webpki 0.103.15";
+            packageId = "rustls-webpki";
             rename = "webpki";
             usesDefaultFeatures = false;
             features = [ "alloc" ];
@@ -11222,9 +11483,9 @@ rec {
       };
       "rustls-native-certs" = rec {
         crateName = "rustls-native-certs";
-        version = "0.8.4";
+        version = "0.8.5";
         edition = "2021";
-        sha256 = "0kgazl8zc1sv63qg179bz96ilzh56lzfa5k92ji7d265f4kibdfs";
+        sha256 = "1i5f916arhb4gc5qipmn6d8p81q87fv549xda969i7s6qxfky1sa";
         libName = "rustls_native_certs";
         dependencies = [
           {
@@ -11359,21 +11620,21 @@ rec {
           }
           {
             name = "rustls-webpki";
-            packageId = "rustls-webpki 0.103.15";
+            packageId = "rustls-webpki";
             rename = "webpki";
             usesDefaultFeatures = false;
             target = { target, features }: ((target."unix" or false) && (!("android" == target."os" or null)) && (!("apple" == target."vendor" or null)) && (!("wasm32" == target."arch" or null)));
           }
           {
             name = "rustls-webpki";
-            packageId = "rustls-webpki 0.103.15";
+            packageId = "rustls-webpki";
             rename = "webpki";
             usesDefaultFeatures = false;
             target = { target, features }: ("wasm32" == target."arch" or null);
           }
           {
             name = "rustls-webpki";
-            packageId = "rustls-webpki 0.103.15";
+            packageId = "rustls-webpki";
             rename = "webpki";
             usesDefaultFeatures = false;
             target = { target, features }: ("android" == target."os" or null);
@@ -11431,44 +11692,11 @@ rec {
         libName = "rustls_platform_verifier_android";
 
       };
-      "rustls-webpki 0.102.8" = rec {
+      "rustls-webpki" = rec {
         crateName = "rustls-webpki";
-        version = "0.102.8";
+        version = "0.103.16";
         edition = "2021";
-        sha256 = "1sdy8ks86b7jpabpnb2px2s7f1sq8v0nqf6fnlvwzm4vfk41pjk4";
-        libName = "webpki";
-        dependencies = [
-          {
-            name = "ring";
-            packageId = "ring";
-            optional = true;
-            usesDefaultFeatures = false;
-          }
-          {
-            name = "rustls-pki-types";
-            packageId = "rustls-pki-types";
-            rename = "pki-types";
-            usesDefaultFeatures = false;
-          }
-          {
-            name = "untrusted";
-            packageId = "untrusted";
-          }
-        ];
-        features = {
-          "alloc" = [ "ring?/alloc" "pki-types/alloc" ];
-          "aws_lc_rs" = [ "dep:aws-lc-rs" ];
-          "default" = [ "std" "ring" ];
-          "ring" = [ "dep:ring" ];
-          "std" = [ "alloc" "pki-types/std" ];
-        };
-        resolvedDefaultFeatures = [ "alloc" "default" "ring" "std" ];
-      };
-      "rustls-webpki 0.103.15" = rec {
-        crateName = "rustls-webpki";
-        version = "0.103.15";
-        edition = "2021";
-        sha256 = "1hhanq3lz384v4nccacnjfwsyy99n3yc6m6iw8kljz8yicfwzhzk";
+        sha256 = "10djm2f00xzi5qlbcfqjhhn2smk2h9aw8b4l74qncz4xsfvb2hs4";
         libName = "webpki";
         dependencies = [
           {
@@ -11497,7 +11725,7 @@ rec {
           "ring" = [ "dep:ring" ];
           "std" = [ "alloc" "pki-types/std" ];
         };
-        resolvedDefaultFeatures = [ "alloc" "ring" "std" ];
+        resolvedDefaultFeatures = [ "alloc" "default" "ring" "std" ];
       };
       "rustversion" = rec {
         crateName = "rustversion";
@@ -11573,9 +11801,9 @@ rec {
       };
       "schannel" = rec {
         crateName = "schannel";
-        version = "0.1.29";
+        version = "0.1.30";
         edition = "2018";
-        sha256 = "0ffrzz5vf2s3gnzvphgb5gg8fqifvryl07qcf7q3x1scj3jbghci";
+        sha256 = "1das969n0zgq630zx56mcw062aky4g57fdl19nxl3s4f9m13rclw";
         authors = [
           "Steven Fackler <sfackler@gmail.com>"
           "Steffen Butzer <steffen.butzer@outlook.com>"
@@ -11595,72 +11823,6 @@ rec {
           }
         ];
 
-      };
-      "schemars 0.8.22" = rec {
-        crateName = "schemars";
-        version = "0.8.22";
-        edition = "2021";
-        sha256 = "05an9nbi18ynyxv1rjmwbg6j08j0496hd64mjggh53mwp3hjmgrz";
-        authors = [
-          "Graham Esau <gesau@hotmail.co.uk>"
-        ];
-        dependencies = [
-          {
-            name = "dyn-clone";
-            packageId = "dyn-clone";
-          }
-          {
-            name = "either";
-            packageId = "either";
-            optional = true;
-            usesDefaultFeatures = false;
-          }
-          {
-            name = "schemars_derive";
-            packageId = "schemars_derive";
-            optional = true;
-          }
-          {
-            name = "serde";
-            packageId = "serde";
-            features = [ "derive" ];
-          }
-          {
-            name = "serde_json";
-            packageId = "serde_json";
-          }
-        ];
-        features = {
-          "arrayvec" = [ "arrayvec05" ];
-          "arrayvec05" = [ "dep:arrayvec05" ];
-          "arrayvec07" = [ "dep:arrayvec07" ];
-          "bigdecimal" = [ "bigdecimal03" ];
-          "bigdecimal03" = [ "dep:bigdecimal03" ];
-          "bigdecimal04" = [ "dep:bigdecimal04" ];
-          "bytes" = [ "dep:bytes" ];
-          "chrono" = [ "dep:chrono" ];
-          "default" = [ "derive" ];
-          "derive" = [ "schemars_derive" ];
-          "derive_json_schema" = [ "impl_json_schema" ];
-          "either" = [ "dep:either" ];
-          "enumset" = [ "dep:enumset" ];
-          "impl_json_schema" = [ "derive" ];
-          "indexmap" = [ "dep:indexmap" ];
-          "indexmap1" = [ "indexmap" ];
-          "indexmap2" = [ "dep:indexmap2" ];
-          "preserve_order" = [ "indexmap" ];
-          "raw_value" = [ "serde_json/raw_value" ];
-          "rust_decimal" = [ "dep:rust_decimal" ];
-          "schemars_derive" = [ "dep:schemars_derive" ];
-          "semver" = [ "dep:semver" ];
-          "smallvec" = [ "dep:smallvec" ];
-          "smol_str" = [ "dep:smol_str" ];
-          "url" = [ "dep:url" ];
-          "uuid" = [ "uuid08" ];
-          "uuid08" = [ "dep:uuid08" ];
-          "uuid1" = [ "dep:uuid1" ];
-        };
-        resolvedDefaultFeatures = [ "default" "derive" "either" "schemars_derive" ];
       };
       "schemars 0.9.0" = rec {
         crateName = "schemars";
@@ -11721,11 +11883,11 @@ rec {
         };
         resolvedDefaultFeatures = [ "std" ];
       };
-      "schemars 1.2.2" = rec {
+      "schemars 1.2.3" = rec {
         crateName = "schemars";
-        version = "1.2.2";
+        version = "1.2.3";
         edition = "2021";
-        sha256 = "0jng632s64njf9vghr3i1l4m15h4y85m5vhg7vkwdkdnjg978wk8";
+        sha256 = "0vnzz8smh3ixzy297898mwzfx0r5aadz2vxsbafwlxsaywk8hl5b";
         authors = [
           "Graham Esau <gesau@hotmail.co.uk>"
         ];
@@ -11735,8 +11897,20 @@ rec {
             packageId = "dyn-clone";
           }
           {
+            name = "either";
+            packageId = "either";
+            rename = "either1";
+            optional = true;
+            usesDefaultFeatures = false;
+          }
+          {
             name = "ref-cast";
             packageId = "ref-cast";
+          }
+          {
+            name = "schemars_derive";
+            packageId = "schemars_derive";
+            optional = true;
           }
           {
             name = "serde";
@@ -11752,6 +11926,13 @@ rec {
           }
         ];
         devDependencies = [
+          {
+            name = "either";
+            packageId = "either";
+            rename = "either1";
+            usesDefaultFeatures = false;
+            features = [ "serde" ];
+          }
           {
             name = "serde";
             packageId = "serde";
@@ -11779,13 +11960,13 @@ rec {
           "url2" = [ "dep:url2" ];
           "uuid1" = [ "dep:uuid1" ];
         };
-        resolvedDefaultFeatures = [ "std" ];
+        resolvedDefaultFeatures = [ "default" "derive" "either1" "schemars_derive" "std" ];
       };
       "schemars_derive" = rec {
         crateName = "schemars_derive";
-        version = "0.8.22";
+        version = "1.2.3";
         edition = "2021";
-        sha256 = "0kakyzrp5801s4i043l4ilv96lzimnlh01pap958h66n99w6bqij";
+        sha256 = "0sgwpzi91y6ibw7ns4wpqzgm9ddnmi7q8ia62am62zgsjhhakhz1";
         procMacro = true;
         authors = [
           "Graham Esau <gesau@hotmail.co.uk>"
@@ -11805,7 +11986,13 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 2.0.119";
+            packageId = "syn 3.0.10";
+          }
+        ];
+        devDependencies = [
+          {
+            name = "syn";
+            packageId = "syn 3.0.10";
             features = [ "extra-traits" ];
           }
         ];
@@ -12017,7 +12204,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             usesDefaultFeatures = false;
             features = [ "clone-impls" "derive" "parsing" "printing" "proc-macro" ];
           }
@@ -12028,9 +12215,9 @@ rec {
       };
       "serde_derive_internals" = rec {
         crateName = "serde_derive_internals";
-        version = "0.29.1";
-        edition = "2015";
-        sha256 = "04g7macx819vbnxhi52cx0nhxi56xlhrybgwybyy7fb9m4h6mlhq";
+        version = "0.30.0";
+        edition = "2021";
+        sha256 = "1gd9n45na7n79nr54ghfl79rygkbzw2ybk3wyr6nlp83rry16lpq";
         libPath = "lib.rs";
         authors = [
           "Erick Tryzelaar <erick.tryzelaar@gmail.com>"
@@ -12049,7 +12236,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 2.0.119";
+            packageId = "syn 3.0.10";
             usesDefaultFeatures = false;
             features = [ "clone-impls" "derive" "parsing" "printing" ];
           }
@@ -12058,13 +12245,9 @@ rec {
       };
       "serde_json" = rec {
         crateName = "serde_json";
-        version = "1.0.151";
+        version = "1.0.154";
         edition = "2021";
-        sha256 = "051zww7lvpw147vvwss1ng6w587qyrkzg75fvj08q2dfrmgbahf8";
-        authors = [
-          "Erick Tryzelaar <erick.tryzelaar@gmail.com>"
-          "David Tolnay <dtolnay@gmail.com>"
-        ];
+        sha256 = "1mjby21g8fxhrsfp73yz8wg6n2f4h23ah0nczds409l53f5wrsg7";
         dependencies = [
           {
             name = "itoa";
@@ -12102,7 +12285,7 @@ rec {
           "alloc" = [ "serde_core/alloc" ];
           "default" = [ "std" ];
           "indexmap" = [ "dep:indexmap" ];
-          "preserve_order" = [ "indexmap" "std" ];
+          "preserve_order" = [ "indexmap" "alloc" "dep:foldhash" ];
           "std" = [ "memchr/std" "serde_core/std" ];
         };
         resolvedDefaultFeatures = [ "alloc" "default" "raw_value" "std" ];
@@ -12140,6 +12323,27 @@ rec {
           }
         ];
 
+      };
+      "serde_spanned" = rec {
+        crateName = "serde_spanned";
+        version = "1.1.3";
+        edition = "2024";
+        sha256 = "10mpm2i41lx4jnp530fjk942myplsibbm302mx8cawcl6q57w64w";
+        dependencies = [
+          {
+            name = "serde_core";
+            packageId = "serde_core";
+            optional = true;
+            usesDefaultFeatures = false;
+          }
+        ];
+        features = {
+          "alloc" = [ "serde_core?/alloc" ];
+          "default" = [ "std" "serde" ];
+          "serde" = [ "dep:serde_core" ];
+          "std" = [ "alloc" "serde_core?/std" ];
+        };
+        resolvedDefaultFeatures = [ "alloc" "serde" "std" ];
       };
       "serde_urlencoded" = rec {
         crateName = "serde_urlencoded";
@@ -12237,7 +12441,7 @@ rec {
           }
           {
             name = "schemars";
-            packageId = "schemars 1.2.2";
+            packageId = "schemars 1.2.3";
             rename = "schemars_1";
             optional = true;
             usesDefaultFeatures = false;
@@ -12275,7 +12479,7 @@ rec {
           }
           {
             name = "schemars";
-            packageId = "schemars 1.2.2";
+            packageId = "schemars 1.2.3";
             rename = "schemars_1";
           }
           {
@@ -12336,7 +12540,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             features = [ "extra-traits" "full" "parsing" ];
           }
         ];
@@ -12680,9 +12884,9 @@ rec {
       };
       "smallvec" = rec {
         crateName = "smallvec";
-        version = "1.16.2";
+        version = "1.16.5";
         edition = "2018";
-        sha256 = "13iai5hhwyp8z0pbn8r11q4j5956jaxhcbvvf2drm17f1q7myfgr";
+        sha256 = "0ipfizwpq0byhrl50xcizs2yf758mgccmq6s5nqk8wszi94hk4ql";
         authors = [
           "The Servo Project Developers"
         ];
@@ -12841,9 +13045,9 @@ rec {
       };
       "stabby" = rec {
         crateName = "stabby";
-        version = "36.2.2";
+        version = "72.1.16";
         edition = "2021";
-        sha256 = "1y3rxj12xriiw9gdy4n5djip2i3i97xv4pzinmv2w327mx7fkdw9";
+        sha256 = "1k7k683djkmin9fwfm3rwjhmlnapjgil2bgxz9vn5i1li51d4lrx";
         authors = [
           "Pierre Avital <pierre.avital@gmail.com>"
         ];
@@ -12879,9 +13083,9 @@ rec {
       };
       "stabby-abi" = rec {
         crateName = "stabby-abi";
-        version = "36.2.2";
+        version = "72.1.16";
         edition = "2021";
-        sha256 = "06jcfc36qrmbm0c91cpwvjr0cybflmfxiqzzpx8lxdbnh8xsdiqd";
+        sha256 = "147iafnh1x9qkwkij2frkskw0ybvmv94qzg4wlz20m5vh3kflxgk";
         libName = "stabby_abi";
         authors = [
           "Pierre Avital <pierre.avital@gmail.com>"
@@ -12920,9 +13124,9 @@ rec {
       };
       "stabby-macros" = rec {
         crateName = "stabby-macros";
-        version = "36.2.2";
+        version = "72.1.16";
         edition = "2021";
-        sha256 = "058ncn4bc6q798fh1ldyq56j7shvydavw3qjkp3kxj8yc72pxjzf";
+        sha256 = "1wgffq6c0iskanrvx2865glzaanq4g0ilagf5zizgibnlmqlcrpa";
         procMacro = true;
         libName = "stabby_macros";
         authors = [
@@ -12942,12 +13146,8 @@ rec {
             packageId = "quote";
           }
           {
-            name = "rand";
-            packageId = "rand 0.8.8";
-          }
-          {
             name = "syn";
-            packageId = "syn 1.0.109";
+            packageId = "syn 2.0.119";
             features = [ "full" "extra-traits" ];
           }
         ];
@@ -12967,6 +13167,60 @@ rec {
           "std" = [ "alloc" ];
         };
       };
+      "stacker" = rec {
+        crateName = "stacker";
+        version = "0.1.25";
+        edition = "2021";
+        sha256 = "0rwrws4iyh8cay7pghzf2dy55pprwfn1vm805f5czfh6cza4jzvh";
+        authors = [
+          "Alex Crichton <alex@alexcrichton.com>"
+          "Simonas Kazlauskas <stacker@kazlauskas.me>"
+        ];
+        dependencies = [
+          {
+            name = "cfg-if";
+            packageId = "cfg-if";
+          }
+          {
+            name = "libc";
+            packageId = "libc";
+          }
+          {
+            name = "psm";
+            packageId = "psm";
+          }
+          {
+            name = "windows-sys";
+            packageId = "windows-sys 0.61.2";
+            target = { target, features }: (target.name == "arm64ec-pc-windows-msvc");
+            features = [ "Win32_System_Memory" "Win32_System_Threading" "Win32_Foundation" ];
+          }
+          {
+            name = "windows-sys";
+            packageId = "windows-sys 0.61.2";
+            target = { target, features }: ((target."windows" or false) && (!("arm64ec" == target."arch" or null)));
+            features = [ "Win32_System_Memory" "Win32_System_Threading" "Win32_Foundation" ];
+          }
+        ];
+        buildDependencies = [
+          {
+            name = "cc";
+            packageId = "cc";
+          }
+        ];
+
+      };
+      "static_assertions" = rec {
+        crateName = "static_assertions";
+        version = "1.1.0";
+        edition = "2015";
+        sha256 = "0gsl6xmw10gvn3zs1rv99laj5ig7ylffnh71f9l34js4nr4r7sx2";
+        authors = [
+          "Nikolai Vazquez"
+        ];
+        features = {
+        };
+      };
       "strsim" = rec {
         crateName = "strsim";
         version = "0.11.1";
@@ -12975,6 +13229,69 @@ rec {
         authors = [
           "Danny Guo <danny@dannyguo.com>"
           "maxbachmann <oss@maxbachmann.de>"
+        ];
+
+      };
+      "strum" = rec {
+        crateName = "strum";
+        version = "0.26.3";
+        edition = "2018";
+        sha256 = "01lgl6jvrf4j28v5kmx9bp480ygf1nhvac8b4p7rcj9hxw50zv4g";
+        authors = [
+          "Peter Glotfelty <peter.glotfelty@microsoft.com>"
+        ];
+        dependencies = [
+          {
+            name = "strum_macros";
+            packageId = "strum_macros";
+            optional = true;
+          }
+        ];
+        devDependencies = [
+          {
+            name = "strum_macros";
+            packageId = "strum_macros";
+          }
+        ];
+        features = {
+          "default" = [ "std" ];
+          "derive" = [ "strum_macros" ];
+          "phf" = [ "dep:phf" ];
+          "strum_macros" = [ "dep:strum_macros" ];
+        };
+        resolvedDefaultFeatures = [ "default" "derive" "std" "strum_macros" ];
+      };
+      "strum_macros" = rec {
+        crateName = "strum_macros";
+        version = "0.26.4";
+        edition = "2018";
+        sha256 = "1gl1wmq24b8md527cpyd5bw9rkbqldd7k1h38kf5ajd2ln2ywssc";
+        procMacro = true;
+        authors = [
+          "Peter Glotfelty <peter.glotfelty@microsoft.com>"
+        ];
+        dependencies = [
+          {
+            name = "heck";
+            packageId = "heck";
+          }
+          {
+            name = "proc-macro2";
+            packageId = "proc-macro2";
+          }
+          {
+            name = "quote";
+            packageId = "quote";
+          }
+          {
+            name = "rustversion";
+            packageId = "rustversion";
+          }
+          {
+            name = "syn";
+            packageId = "syn 2.0.119";
+            features = [ "parsing" "extra-traits" ];
+          }
         ];
 
       };
@@ -13007,40 +13324,6 @@ rec {
           "default" = [ "std" "i128" ];
         };
         resolvedDefaultFeatures = [ "default" "i128" "std" ];
-      };
-      "syn 1.0.109" = rec {
-        crateName = "syn";
-        version = "1.0.109";
-        edition = "2018";
-        sha256 = "0ds2if4600bd59wsv7jjgfkayfzy3hnazs394kz6zdkmna8l3dkj";
-        authors = [
-          "David Tolnay <dtolnay@gmail.com>"
-        ];
-        dependencies = [
-          {
-            name = "proc-macro2";
-            packageId = "proc-macro2";
-            usesDefaultFeatures = false;
-          }
-          {
-            name = "quote";
-            packageId = "quote";
-            optional = true;
-            usesDefaultFeatures = false;
-          }
-          {
-            name = "unicode-ident";
-            packageId = "unicode-ident";
-          }
-        ];
-        features = {
-          "default" = [ "derive" "parsing" "printing" "clone-impls" "proc-macro" ];
-          "printing" = [ "quote" ];
-          "proc-macro" = [ "proc-macro2/proc-macro" "quote/proc-macro" ];
-          "quote" = [ "dep:quote" ];
-          "test" = [ "syn-test-suite/all-features" ];
-        };
-        resolvedDefaultFeatures = [ "clone-impls" "default" "derive" "extra-traits" "full" "parsing" "printing" "proc-macro" "quote" ];
       };
       "syn 2.0.119" = rec {
         crateName = "syn";
@@ -13075,11 +13358,11 @@ rec {
         };
         resolvedDefaultFeatures = [ "clone-impls" "default" "derive" "extra-traits" "fold" "full" "parsing" "printing" "proc-macro" "visit" "visit-mut" ];
       };
-      "syn 3.0.6" = rec {
+      "syn 3.0.10" = rec {
         crateName = "syn";
-        version = "3.0.6";
+        version = "3.0.10";
         edition = "2021";
-        sha256 = "1vmw7s58rzrs926nv5m06x7qbgswm1aa9iw3s1bj5var47kyi4w5";
+        sha256 = "0ygaz8ccgap0vb0faifk1xv1p2sayg490r038fab1c57lfzcrsaa";
         authors = [
           "David Tolnay <dtolnay@gmail.com>"
         ];
@@ -13183,7 +13466,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             usesDefaultFeatures = false;
             features = [ "derive" "parsing" "printing" "clone-impls" "visit" "extra-traits" ];
           }
@@ -13276,7 +13559,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
           }
         ];
 
@@ -13408,9 +13691,9 @@ rec {
       };
       "tinystr" = rec {
         crateName = "tinystr";
-        version = "0.8.4";
+        version = "0.8.5";
         edition = "2021";
-        sha256 = "0hzncw8rgk4syla79qscfml46jm7ll1zdp7kdacc42cj8n8prqmi";
+        sha256 = "06l0g5wy57a43bd1qvk92xd5dpnz3qk949vbx3wmhk8m73141j5b";
         authors = [
           "The ICU4X Project Developers"
         ];
@@ -13520,6 +13803,16 @@ rec {
         };
         resolvedDefaultFeatures = [ "default" "rustls-core" "rustls-ring" "tokio-net" "tokio-rustls" ];
       };
+      "to_method" = rec {
+        crateName = "to_method";
+        version = "1.1.0";
+        edition = "2018";
+        sha256 = "1s72l06fnb5kv6vm5ds0lilg1dyciyyis09ypi5kij0mrbpcxi67";
+        authors = [
+          "muvlon <muvlon@hentzes.de>"
+        ];
+
+      };
       "token-cell" = rec {
         crateName = "token-cell";
         version = "2.1.1";
@@ -13549,9 +13842,9 @@ rec {
       };
       "tokio" = rec {
         crateName = "tokio";
-        version = "1.53.1";
+        version = "1.54.1";
         edition = "2021";
-        sha256 = "1v8b3b45pkpbibls75yniqbvx5dlks2708141ljni5mnf6lawb10";
+        sha256 = "18wn0c3yvy6ld8yis0fw6rqkc4rwnmv5mav4fan6zljqa8jx6bxm";
         authors = [
           "Tokio Contributors <team@tokio.rs>"
         ];
@@ -13612,7 +13905,7 @@ rec {
             name = "socket2";
             packageId = "socket2 0.6.5";
             optional = true;
-            target = { target, features }: ((!(builtins.elem "wasm" target."family")) || (("wasi" == target."os" or null) && (!("p1" == target."env" or null))));
+            target = { target, features }: ((!(builtins.elem "wasm" target."family")) || ("emscripten" == target."os" or null) || (("wasi" == target."os" or null) && (!("p1" == target."env" or null))));
             features = [ "all" ];
           }
           {
@@ -13689,7 +13982,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             features = [ "full" ];
           }
         ];
@@ -13796,9 +14089,9 @@ rec {
       };
       "tokio-util" = rec {
         crateName = "tokio-util";
-        version = "0.7.19";
+        version = "0.7.20";
         edition = "2021";
-        sha256 = "0licqrhrawysjrsr0qw3cgzkkjph7090hlcqcm45aazmkg81aj29";
+        sha256 = "0jwagxx9vr940rlxjh0y7zimd2cbxqbjym5nz73byvm93d2wyr74";
         libName = "tokio_util";
         authors = [
           "Tokio Contributors <team@tokio.rs>"
@@ -13857,11 +14150,96 @@ rec {
         };
         resolvedDefaultFeatures = [ "default" "futures-util" "io" "rt" ];
       };
-      "toml_datetime" = rec {
+      "toml" = rec {
+        crateName = "toml";
+        version = "0.9.12+spec-1.1.0";
+        edition = "2021";
+        sha256 = "0qwqbrymqn88mg2yqyq3rj52z6p20448z0jxdbpjsbpwg5g894ng";
+        dependencies = [
+          {
+            name = "indexmap";
+            packageId = "indexmap 2.14.2";
+            optional = true;
+            usesDefaultFeatures = false;
+          }
+          {
+            name = "serde_core";
+            packageId = "serde_core";
+            optional = true;
+            usesDefaultFeatures = false;
+            features = [ "alloc" ];
+          }
+          {
+            name = "serde_spanned";
+            packageId = "serde_spanned";
+            usesDefaultFeatures = false;
+            features = [ "alloc" ];
+          }
+          {
+            name = "toml_datetime";
+            packageId = "toml_datetime 0.7.5+spec-1.1.0";
+            usesDefaultFeatures = false;
+            features = [ "alloc" ];
+          }
+          {
+            name = "toml_parser";
+            packageId = "toml_parser";
+            optional = true;
+            usesDefaultFeatures = false;
+            features = [ "alloc" ];
+          }
+          {
+            name = "toml_writer";
+            packageId = "toml_writer";
+            optional = true;
+            usesDefaultFeatures = false;
+            features = [ "alloc" ];
+          }
+          {
+            name = "winnow";
+            packageId = "winnow 0.7.15";
+            optional = true;
+            usesDefaultFeatures = false;
+          }
+        ];
+        features = {
+          "debug" = [ "std" "toml_parser?/debug" "dep:anstream" "dep:anstyle" ];
+          "default" = [ "std" "serde" "parse" "display" ];
+          "display" = [ "dep:toml_writer" ];
+          "fast_hash" = [ "preserve_order" "dep:foldhash" ];
+          "parse" = [ "dep:toml_parser" "dep:winnow" ];
+          "preserve_order" = [ "dep:indexmap" "std" ];
+          "serde" = [ "dep:serde_core" "toml_datetime/serde" "serde_spanned/serde" ];
+          "std" = [ "indexmap?/std" "serde_core?/std" "toml_parser?/std" "toml_writer?/std" "toml_datetime/std" "serde_spanned/std" ];
+        };
+        resolvedDefaultFeatures = [ "default" "display" "parse" "serde" "std" ];
+      };
+      "toml_datetime 0.7.5+spec-1.1.0" = rec {
         crateName = "toml_datetime";
-        version = "1.1.1+spec-1.1.0";
+        version = "0.7.5+spec-1.1.0";
+        edition = "2021";
+        sha256 = "0iqkgvgsxmszpai53dbip7sf2igic39s4dby29dbqf1h9bnwzqcj";
+        dependencies = [
+          {
+            name = "serde_core";
+            packageId = "serde_core";
+            optional = true;
+            usesDefaultFeatures = false;
+          }
+        ];
+        features = {
+          "alloc" = [ "serde_core?/alloc" ];
+          "default" = [ "std" ];
+          "serde" = [ "dep:serde_core" ];
+          "std" = [ "alloc" "serde_core?/std" ];
+        };
+        resolvedDefaultFeatures = [ "alloc" "serde" "std" ];
+      };
+      "toml_datetime 1.1.3+spec-1.1.0" = rec {
+        crateName = "toml_datetime";
+        version = "1.1.3+spec-1.1.0";
         edition = "2024";
-        sha256 = "1mws2mkkf46l7inn77azhm0vdwxngv9vsbhbl0ah33p2c9gzcr9i";
+        sha256 = "0jbfdgsl0vw6f394cifqm62d8q0aiiima891v2i7c8fdhg42agqp";
         dependencies = [
           {
             name = "serde_core";
@@ -13880,9 +14258,9 @@ rec {
       };
       "toml_edit" = rec {
         crateName = "toml_edit";
-        version = "0.25.15+spec-1.1.0";
+        version = "0.25.19+spec-1.1.0";
         edition = "2024";
-        sha256 = "0556lgzcvgfy16b8sxskr391s6cbfwnb0r4h5i4k6qw5lnaflh0k";
+        sha256 = "063j62l4wsmxpvbiqfw89avzxhv79a3rz6ngw552dmsq9266hhyx";
         dependencies = [
           {
             name = "indexmap";
@@ -13891,7 +14269,7 @@ rec {
           }
           {
             name = "toml_datetime";
-            packageId = "toml_datetime";
+            packageId = "toml_datetime 1.1.3+spec-1.1.0";
           }
           {
             name = "toml_parser";
@@ -13900,7 +14278,7 @@ rec {
           }
           {
             name = "winnow";
-            packageId = "winnow";
+            packageId = "winnow 1.0.5";
             optional = true;
           }
         ];
@@ -13915,13 +14293,13 @@ rec {
       };
       "toml_parser" = rec {
         crateName = "toml_parser";
-        version = "1.1.3+spec-1.1.0";
+        version = "1.1.5+spec-1.1.0";
         edition = "2024";
-        sha256 = "0mjdvihdkmjd4ykh574xgii71hpxw7ns7h4n4bisqpxrz4faqf0x";
+        sha256 = "0k3lljyi4zxchdklaqghkwbl7wkd2ab1w16hlyniqzid0fl979ms";
         dependencies = [
           {
             name = "winnow";
-            packageId = "winnow";
+            packageId = "winnow 1.0.5";
             usesDefaultFeatures = false;
           }
         ];
@@ -13932,6 +14310,17 @@ rec {
           "std" = [ "alloc" ];
         };
         resolvedDefaultFeatures = [ "alloc" "default" "std" ];
+      };
+      "toml_writer" = rec {
+        crateName = "toml_writer";
+        version = "1.2.0+spec-1.1.0";
+        edition = "2024";
+        sha256 = "0fp14qh313y31pqddn2bhk01l7ygx70f9fxfhgpma77i01vvp780";
+        features = {
+          "default" = [ "std" ];
+          "std" = [ "alloc" ];
+        };
+        resolvedDefaultFeatures = [ "alloc" "std" ];
       };
       "tower" = rec {
         crateName = "tower";
@@ -14613,20 +15002,46 @@ rec {
       };
       "twox-hash" = rec {
         crateName = "twox-hash";
-        version = "2.1.4";
-        edition = "2021";
-        sha256 = "0yhin35iw4gq0b47f8682vyhk410pjs0nli0gcnfiscga57670sj";
+        version = "1.6.3";
+        edition = "2018";
+        crateBin = [];
+        sha256 = "0xgn72j36a270l5ls1jk88n7bmq2dhlfkbhdh5554hbagjsydzlp";
         libName = "twox_hash";
         authors = [
           "Jake Goulding <jake.goulding@gmail.com>"
         ];
+        dependencies = [
+          {
+            name = "cfg-if";
+            packageId = "cfg-if";
+            usesDefaultFeatures = false;
+          }
+          {
+            name = "static_assertions";
+            packageId = "static_assertions";
+            usesDefaultFeatures = false;
+          }
+        ];
         features = {
-          "default" = [ "random" "xxhash32" "xxhash64" "xxhash3_64" "xxhash3_128" "std" ];
-          "random" = [ "dep:rand" ];
-          "serialize" = [ "dep:serde" ];
-          "std" = [ "alloc" ];
+          "default" = [ "std" ];
+          "digest" = [ "dep:digest" ];
+          "digest_0_10" = [ "dep:digest_0_10" ];
+          "digest_0_9" = [ "dep:digest_0_9" ];
+          "rand" = [ "dep:rand" ];
+          "serde" = [ "dep:serde" ];
+          "serialize" = [ "serde" ];
+          "std" = [ "rand" ];
         };
-        resolvedDefaultFeatures = [ "xxhash32" ];
+      };
+      "typeid" = rec {
+        crateName = "typeid";
+        version = "1.0.3";
+        edition = "2018";
+        sha256 = "0727ypay2p6mlw72gz3yxkqayzdmjckw46sxqpaj08v0b0r64zdw";
+        authors = [
+          "David Tolnay <dtolnay@gmail.com>"
+        ];
+
       };
       "typenum" = rec {
         crateName = "typenum";
@@ -14714,9 +15129,9 @@ rec {
       };
       "unicase" = rec {
         crateName = "unicase";
-        version = "2.9.0";
+        version = "2.10.0";
         edition = "2018";
-        sha256 = "0hh1wrfd7807mfph2q67jsxqgw8hm82xg2fb8ln8cvblkwxbri6v";
+        sha256 = "13x2h9s4jhch7rknqkqb1pb35irpj00fswy9ssgh0dm0qsnc6z1m";
         authors = [
           "Sean McArthur <sean@seanmonstar.com>"
         ];
@@ -14725,9 +15140,9 @@ rec {
       };
       "unicode-ident" = rec {
         crateName = "unicode-ident";
-        version = "1.0.26";
+        version = "1.0.27";
         edition = "2021";
-        sha256 = "0m3915ipi4zz7isncf5k1dz47ys0nq9j7l4l2n2rm03zaxwg8ifj";
+        sha256 = "0qv54hz0sxmspjyr162z3435pnyylzjjhx3j4k1s359pqgb59ix2";
         libName = "unicode_ident";
         authors = [
           "David Tolnay <dtolnay@gmail.com>"
@@ -14886,11 +15301,17 @@ rec {
       };
       "utf8_iter" = rec {
         crateName = "utf8_iter";
-        version = "1.0.4";
+        version = "1.1.0";
         edition = "2021";
-        sha256 = "1gmna9flnj8dbyd8ba17zigrp9c4c3zclngf5lnb5yvz1ri41hdn";
+        sha256 = "1w7d0f7xc46qfmb7m6zy5y6in1mblmzbhcyhx766zhkiwp9xjfxg";
         authors = [
           "Henri Sivonen <hsivonen@hsivonen.fi>"
+        ];
+        dependencies = [
+          {
+            name = "utf_types";
+            packageId = "utf_types";
+          }
         ];
 
       };
@@ -14906,6 +15327,16 @@ rec {
         features = {
         };
         resolvedDefaultFeatures = [ "default" ];
+      };
+      "utf_types" = rec {
+        crateName = "utf_types";
+        version = "1.0.0";
+        edition = "2021";
+        sha256 = "1dhbsnxfxxbg9a13anjfax5i7jyd51nkngs5g1r3c2lqhr944frs";
+        authors = [
+          "Henri Sivonen <hsivonen@hsivonen.fi>"
+        ];
+
       };
       "uuid" = rec {
         crateName = "uuid";
@@ -15166,9 +15597,9 @@ rec {
       };
       "want" = rec {
         crateName = "want";
-        version = "0.3.1";
+        version = "0.3.2";
         edition = "2018";
-        sha256 = "03hbfrnvqqdchb5kgxyavb9jabwza0dmh2vw5kg0dq8rxl57d9xz";
+        sha256 = "02zdlaqarwm9x3z1l0vm61mv8f6mv0kp4izgnxlfibqhv46xsk7c";
         authors = [
           "Sean McArthur <sean@seanmonstar.com>"
         ];
@@ -15218,9 +15649,9 @@ rec {
       };
       "wasm-bindgen" = rec {
         crateName = "wasm-bindgen";
-        version = "0.2.129";
+        version = "0.2.130";
         edition = "2021";
-        sha256 = "02flhqld01jqb6vbfyx1gb8s78g1pnq2164daxad93y6mhrlzdcv";
+        sha256 = "071xi9mqha1vdrxsjgndjgcf0azkl8g5yahkn2qbiiynvla1q650";
         libName = "wasm_bindgen";
         authors = [
           "The wasm-bindgen Developers"
@@ -15229,11 +15660,6 @@ rec {
           {
             name = "cfg-if";
             packageId = "cfg-if";
-          }
-          {
-            name = "once_cell";
-            packageId = "once_cell";
-            usesDefaultFeatures = false;
           }
           {
             name = "wasm-bindgen-macro";
@@ -15263,9 +15689,9 @@ rec {
       };
       "wasm-bindgen-futures" = rec {
         crateName = "wasm-bindgen-futures";
-        version = "0.4.79";
+        version = "0.4.80";
         edition = "2021";
-        sha256 = "03k1wcg5j3wqk6vgy6gzcq868vsa9k81dlhqissfk0nrw96v7fiw";
+        sha256 = "00f5mq5rx8wzbq98svcjbb4r79i7k15d08nb1kb8ldmmghrf052y";
         libName = "wasm_bindgen_futures";
         authors = [
           "The wasm-bindgen Developers"
@@ -15298,9 +15724,9 @@ rec {
       };
       "wasm-bindgen-macro" = rec {
         crateName = "wasm-bindgen-macro";
-        version = "0.2.129";
+        version = "0.2.130";
         edition = "2021";
-        sha256 = "0dc5xq09sy1v9ns1fhb0cnyqz5p1wcjjvkdmxskj9qhnbg1x0a9f";
+        sha256 = "1ncfybmdiczbsjz8a257a13k8n7dnl15khvgjrkbzgcslc11m4vf";
         procMacro = true;
         libName = "wasm_bindgen_macro";
         authors = [
@@ -15322,9 +15748,9 @@ rec {
       };
       "wasm-bindgen-macro-support" = rec {
         crateName = "wasm-bindgen-macro-support";
-        version = "0.2.129";
+        version = "0.2.130";
         edition = "2021";
-        sha256 = "1dx6w90f14avmhri7ss9lyz03060g6475r4axy3bm7biqf5ill3g";
+        sha256 = "0fm58fh6gkhlmi15rhzvcgz35x5s6kkvi9ik3s1vsmg4h11bb91c";
         libName = "wasm_bindgen_macro_support";
         authors = [
           "The wasm-bindgen Developers"
@@ -15344,7 +15770,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             features = [ "visit" "visit-mut" "full" "extra-traits" ];
           }
           {
@@ -15358,10 +15784,10 @@ rec {
       };
       "wasm-bindgen-shared" = rec {
         crateName = "wasm-bindgen-shared";
-        version = "0.2.129";
+        version = "0.2.130";
         edition = "2021";
         links = "wasm_bindgen";
-        sha256 = "1ilmp5d3sl8lrq9djhcs90gk66yvk8mgwk4sfrvpvkd75b2wkw13";
+        sha256 = "17iq85zyk1z7hq533c0apj5ix0y0ks35fbszxv31cl3jk0vrq7rv";
         libName = "wasm_bindgen_shared";
         authors = [
           "The wasm-bindgen Developers"
@@ -15376,9 +15802,9 @@ rec {
       };
       "web-sys" = rec {
         crateName = "web-sys";
-        version = "0.3.106";
+        version = "0.3.107";
         edition = "2021";
-        sha256 = "195bd1m14w3hsw5fg3sr938mh7y4cb260d0sq6a6brffxjfin9l8";
+        sha256 = "125b0y934gyfwjkd60wnqjf2irmx250dar6vwinhzv7mdxcpklfp";
         libName = "web_sys";
         authors = [
           "The wasm-bindgen Developers"
@@ -15900,9 +16326,9 @@ rec {
       };
       "webpki-root-certs" = rec {
         crateName = "webpki-root-certs";
-        version = "1.0.9";
+        version = "1.0.11";
         edition = "2021";
-        sha256 = "16qw59hxn1lln1615kb9rjy16pfxd1x8m9f9w6vwv36c5am58rdr";
+        sha256 = "0apn96djpc8yj1cp9scvqd8a5wd93ncxla4liwp18360mdjhx7g4";
         libName = "webpki_root_certs";
         dependencies = [
           {
@@ -15914,26 +16340,11 @@ rec {
         ];
 
       };
-      "webpki-roots 0.26.11" = rec {
+      "webpki-roots" = rec {
         crateName = "webpki-roots";
-        version = "0.26.11";
+        version = "1.0.11";
         edition = "2021";
-        sha256 = "1agpayg5zzf7m1a01q30jahlgmn5nwggbabdhq0in008pf5c66sj";
-        libName = "webpki_roots";
-        dependencies = [
-          {
-            name = "webpki-roots";
-            packageId = "webpki-roots 1.0.9";
-            rename = "parent";
-          }
-        ];
-
-      };
-      "webpki-roots 1.0.9" = rec {
-        crateName = "webpki-roots";
-        version = "1.0.9";
-        edition = "2021";
-        sha256 = "0apja04243wz3vi26pqjg4sq8cqaac66prj490sgb1crlc4rvkbx";
+        sha256 = "0wgidma8qmksdhmx8pnbpg8m1zx08llqbqz7gn7br1xjnaxq1wpm";
         libName = "webpki_roots";
         dependencies = [
           {
@@ -16823,11 +17234,24 @@ rec {
         ];
 
       };
-      "winnow" = rec {
+      "winnow 0.7.15" = rec {
         crateName = "winnow";
-        version = "1.0.4";
+        version = "0.7.15";
         edition = "2021";
-        sha256 = "10fzxipa7lx16172p3aca9j60hzbqgjki2f95kqksd5qywcp7f93";
+        sha256 = "0i9rkl2rqpbnnxlgs20gmkj3nd0b2k8q55mjmpc2ybb84xwxjyfz";
+        features = {
+          "debug" = [ "std" "dep:anstream" "dep:anstyle" "dep:is_terminal_polyfill" "dep:terminal_size" ];
+          "default" = [ "std" ];
+          "simd" = [ "dep:memchr" ];
+          "std" = [ "alloc" "memchr?/std" ];
+          "unstable-doc" = [ "alloc" "std" "simd" "unstable-recover" ];
+        };
+      };
+      "winnow 1.0.5" = rec {
+        crateName = "winnow";
+        version = "1.0.5";
+        edition = "2021";
+        sha256 = "1vvs4zmisyxxp1igpjpi87z26d6wl3q98shcvx68gazhklcr6fwc";
         dependencies = [
           {
             name = "memchr";
@@ -17044,9 +17468,9 @@ rec {
       };
       "yoke" = rec {
         crateName = "yoke";
-        version = "0.8.3";
+        version = "0.8.4";
         edition = "2021";
-        sha256 = "1xgyj6c2lxj2bp891ynmhws87c6z7yyv2li1v0ss9di40hxf57vh";
+        sha256 = "1cs06ci8h7pdhr3wzwrnslmc0cb9fhd571awsbdvf063yvyg6zj1";
         authors = [
           "Manish Goregaokar <manishsmail@gmail.com>"
         ];
@@ -17098,7 +17522,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             features = [ "fold" "visit" ];
           }
           {
@@ -17110,13 +17534,13 @@ rec {
       };
       "zenoh" = rec {
         crateName = "zenoh";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/jeff-hykin/zenoh-vendor";
-          rev = "3148154ba096252497a9c564375e0d4c8bf7b6e9";
-          sha256 = "1xgdh5z2dzvsn7lny99gpslkdi4s396l4g07nb18zki2x0jvjpg4";
+          rev = "fdd0474f80495f0dc43f039216b9befdbe759381";
+          sha256 = "0zb1nkfp6n9wgrb7q197xapkv6nanb999h2y4kikmc5ahbbyxibh";
         };
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -17145,6 +17569,10 @@ rec {
           {
             name = "const_format";
             packageId = "const_format";
+          }
+          {
+            name = "flate2";
+            packageId = "flate2";
           }
           {
             name = "flume";
@@ -17180,10 +17608,6 @@ rec {
             packageId = "once_cell";
           }
           {
-            name = "paste";
-            packageId = "paste";
-          }
-          {
             name = "petgraph";
             packageId = "petgraph";
           }
@@ -17197,10 +17621,6 @@ rec {
             packageId = "rand 0.8.8";
             usesDefaultFeatures = false;
             features = [ "default" ];
-          }
-          {
-            name = "ref-cast";
-            packageId = "ref-cast";
           }
           {
             name = "serde";
@@ -17347,7 +17767,8 @@ rec {
           "internal" = [ "zenoh-config/internal" "zenoh-keyexpr/internal" "zenoh-protocol/internal" ];
           "runtime_plugins" = [ "plugins" ];
           "shared-memory" = [ "zenoh-buffers/shared-memory" "zenoh-protocol/shared-memory" "zenoh-shm" "zenoh-transport/shared-memory" ];
-          "stats" = [ "zenoh-transport/stats" ];
+          "stats" = [ "zenoh-stats" "zenoh-transport/stats" ];
+          "test" = [ "zenoh-transport/test" ];
           "tracing-instrument" = [ "zenoh-runtime/tracing-instrument" "zenoh-task/tracing-instrument" ];
           "transport_compression" = [ "zenoh-transport/transport_compression" ];
           "transport_multilink" = [ "zenoh-transport/transport_multilink" ];
@@ -17361,16 +17782,18 @@ rec {
           "transport_unixsock-stream" = [ "zenoh-transport/transport_unixsock-stream" ];
           "transport_vsock" = [ "zenoh-transport/transport_vsock" ];
           "transport_ws" = [ "zenoh-transport/transport_ws" ];
-          "unstable" = [ "internal_config" "zenoh-config/unstable" "zenoh-keyexpr/unstable" "zenoh-protocol/unstable" ];
+          "unstable" = [ "zenoh-config/unstable" "zenoh-keyexpr/unstable" "zenoh-protocol/unstable" "zenoh-transport/unstable" ];
+          "uring" = [ "zenoh-transport/uring" ];
           "zenoh-shm" = [ "dep:zenoh-shm" ];
+          "zenoh-stats" = [ "dep:zenoh-stats" ];
         };
-        resolvedDefaultFeatures = [ "auth_pubkey" "auth_usrpwd" "default" "internal" "internal_config" "transport_compression" "transport_multilink" "transport_quic" "transport_quic_datagram" "transport_tcp" "transport_tls" "transport_udp" "transport_unixsock-stream" "transport_ws" "unstable" ];
+        resolvedDefaultFeatures = [ "auth_pubkey" "auth_usrpwd" "default" "internal" "transport_compression" "transport_multilink" "transport_quic" "transport_quic_datagram" "transport_tcp" "transport_tls" "transport_udp" "transport_unixsock-stream" "transport_ws" "unstable" ];
       };
       "zenoh-buffers" = rec {
         crateName = "zenoh-buffers";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "1i7ciah2zwafhhziqy8yz8x2j4js6mvc3bkykcwkyy83gf4j22ai";
+        sha256 = "1d431sr40p073fnsnlz145k7inv37a2d4f0v3xbwb3w8r5lq2njm";
         libName = "zenoh_buffers";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -17395,9 +17818,9 @@ rec {
       };
       "zenoh-codec" = rec {
         crateName = "zenoh-codec";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "181vlw0nf7x54dn7asipjbydrq2v2ynm5axgxrm750d7yzppfnjq";
+        sha256 = "0m780m3pbaj4s8p3zwhbwx76pxnnlbschlf0dsvbkslkg1r9z5dw";
         libName = "zenoh_codec";
         authors = [
           "Luca Cominardi <luca.cominardi@zettascale.tech>"
@@ -17405,6 +17828,11 @@ rec {
           "kydos <angelo@icorsaro.net>"
         ];
         dependencies = [
+          {
+            name = "rand";
+            packageId = "rand 0.8.8";
+            usesDefaultFeatures = false;
+          }
           {
             name = "tracing";
             packageId = "tracing";
@@ -17428,6 +17856,12 @@ rec {
         ];
         devDependencies = [
           {
+            name = "rand";
+            packageId = "rand 0.8.8";
+            usesDefaultFeatures = false;
+            features = [ "default" ];
+          }
+          {
             name = "zenoh-protocol";
             packageId = "zenoh-protocol";
             usesDefaultFeatures = false;
@@ -17445,9 +17879,9 @@ rec {
       };
       "zenoh-collections" = rec {
         crateName = "zenoh-collections";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "11w8wbn7j51nz4wcpy5n4vl28rbs1cwkg6prmf7a3ar1ygnaf5zs";
+        sha256 = "0acfqi63dzwvab9r3ffnnrmlq2c5xpa9pdxmvyl3j8pxvkcan18c";
         libName = "zenoh_collections";
         authors = [
           "Luca Cominardi <luca.cominardi@zettascale.tech>"
@@ -17469,9 +17903,9 @@ rec {
       };
       "zenoh-config" = rec {
         crateName = "zenoh-config";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "15cj3gryf9z65varshsnccxdq7wnzl8aqp856w2b3l6qizph2a60";
+        sha256 = "1p82ka0b229m1alwi6bbh6a0i3f47c7wkadhdj47kb2gddarsyar";
         libName = "zenoh_config";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -17518,6 +17952,11 @@ rec {
             packageId = "serde_yaml";
           }
           {
+            name = "toml";
+            packageId = "toml";
+            optional = true;
+          }
+          {
             name = "tracing";
             packageId = "tracing";
           }
@@ -17560,15 +17999,15 @@ rec {
           }
         ];
         features = {
-          "unstable" = [ "zenoh-protocol/unstable" ];
+          "unstable" = [ "dep:toml" "zenoh-protocol/unstable" ];
         };
         resolvedDefaultFeatures = [ "internal" "transport_tcp" "unstable" ];
       };
       "zenoh-core" = rec {
         crateName = "zenoh-core";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "1n8w8mkz1n3ynhgc826lszcic3177svjl75ma60g8x0gkp84amij";
+        sha256 = "1m26zhla7x93344k0pryj503b1k06nzp10x9h4zc7hak2g2p6l4p";
         libName = "zenoh_core";
         authors = [
           "Luca Cominardi <luca.cominardi@zettascale.tech>"
@@ -17604,9 +18043,9 @@ rec {
       };
       "zenoh-crypto" = rec {
         crateName = "zenoh-crypto";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "0bvcgcv27dzjjdkf4c4jhgi2bj3cwwapy5x6rd4j272gb4axci2j";
+        sha256 = "0ls5kbhcprzkhygpag8cmkrhybbqdaa9v29458isj6rmzmna70g2";
         libName = "zenoh_crypto";
         authors = [
           "Luca Cominardi <luca.cominardi@zettascale.tech>"
@@ -17648,9 +18087,9 @@ rec {
       };
       "zenoh-dimos-codecs" = rec {
         crateName = "zenoh-dimos-codecs";
-        version = "0.3.9";
+        version = "0.3.15";
         edition = "2024";
-        sha256 = "0cj1my7nbq0ap07ix892qx9bkfzzd3i36zwc244wbddr2vab6hcj";
+        sha256 = "00ad2wqzdd7ri27knjip7mky50109zlph3k0429sk9d7b90lk09s";
         libName = "zenoh_dimos_codecs";
         dependencies = [
           {
@@ -17670,17 +18109,31 @@ rec {
             packageId = "jxl-oxide";
           }
           {
+            name = "libc";
+            packageId = "libc";
+            target = { target, features }: ("linux" == target."os" or null);
+          }
+          {
             name = "libloading";
             packageId = "libloading 0.9.0";
-            optional = true;
           }
           {
             name = "log";
             packageId = "log";
           }
           {
+            name = "openh264";
+            packageId = "openh264";
+          }
+          {
             name = "png";
             packageId = "png";
+          }
+          {
+            name = "rav1d";
+            packageId = "rav1d";
+            usesDefaultFeatures = false;
+            features = [ "bitdepth_8" ];
           }
           {
             name = "serde_json";
@@ -17695,26 +18148,30 @@ rec {
             packageId = "zune-jpeg";
           }
         ];
+        devDependencies = [
+          {
+            name = "zenoh-gateway";
+            packageId = "zenoh-gateway";
+            features = [ "client" ];
+          }
+        ];
         features = {
-          "gstreamer" = [ "dep:libloading" ];
+          "av1-asm" = [ "rav1d/asm" ];
+          "turbojpeg" = [ "dep:turbojpeg" ];
         };
         resolvedDefaultFeatures = [ "default" "gstreamer" "videotoolbox" ];
       };
       "zenoh-ext" = rec {
         crateName = "zenoh-ext";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "0a658sgghqc5gcw7z7p3g7vrxaqc574x0as3yxwp5wjbjrjnp2bc";
+        sha256 = "1kj09md16250ahddk7mvqy0s1992yrr6pdm3dp0m9v841hfcb9fi";
         libName = "zenoh_ext";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
           "kydos <angelo@icorsaro.net>"
         ];
         dependencies = [
-          {
-            name = "async-trait";
-            packageId = "async-trait";
-          }
           {
             name = "bincode";
             packageId = "bincode";
@@ -17732,6 +18189,10 @@ rec {
             packageId = "leb128";
           }
           {
+            name = "lru";
+            packageId = "lru";
+          }
+          {
             name = "serde";
             packageId = "serde";
             usesDefaultFeatures = false;
@@ -17742,6 +18203,10 @@ rec {
             packageId = "tokio";
             usesDefaultFeatures = false;
             features = [ "io-std" "macros" "rt" "sync" "time" ];
+          }
+          {
+            name = "tokio-util";
+            packageId = "tokio-util";
           }
           {
             name = "tracing";
@@ -17774,9 +18239,9 @@ rec {
       };
       "zenoh-gateway" = rec {
         crateName = "zenoh-gateway";
-        version = "0.5.34";
+        version = "0.5.42";
         edition = "2024";
-        sha256 = "1379942i2nkd8f6xb3lwx2imh9s2g61bh4a19qslill7kw82xmja";
+        sha256 = "03657jcfvy4fk17s02wm847263an148c0ml2kgrb11ikkb0rv7xp";
         libName = "zenoh_gateway";
         dependencies = [
           {
@@ -17905,7 +18370,7 @@ rec {
       };
       "zenoh-gateway-cli" = rec {
         crateName = "zenoh-gateway-cli";
-        version = "0.5.2";
+        version = "0.5.5";
         edition = "2024";
         crateBin = [
           {
@@ -17988,9 +18453,9 @@ rec {
       };
       "zenoh-keyexpr" = rec {
         crateName = "zenoh-keyexpr";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "1rzy799w573i3cha8hj76mq46cxpgw57crdl89sghcakm065qjf9";
+        sha256 = "1bna2hazw9ahbwns2m5bb1w8vv2nqvbixilpn3lv8il8y6vzrih2";
         libName = "zenoh_keyexpr";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -18021,9 +18486,9 @@ rec {
           }
           {
             name = "schemars";
-            packageId = "schemars 0.8.22";
+            packageId = "schemars 1.2.3";
             optional = true;
-            features = [ "either" ];
+            features = [ "either1" ];
           }
           {
             name = "serde";
@@ -18059,9 +18524,9 @@ rec {
       };
       "zenoh-link" = rec {
         crateName = "zenoh-link";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "0fsjwcz15sjl7vz3iwgpaqzy9x6x7sw7ly5fciisw1iba83py6h0";
+        sha256 = "0v6ykj4smw2jwqc05xr1cjimgdskzwijfj8v5fvg0a1kjay4yp65";
         libName = "zenoh_link";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -18136,6 +18601,7 @@ rec {
           "transport_unixsock-stream" = [ "zenoh-link-unixsock_stream" ];
           "transport_vsock" = [ "zenoh-link-vsock" ];
           "transport_ws" = [ "zenoh-link-ws" ];
+          "uring" = [ "zenoh-link-commons/uring" "zenoh-link-quic/uring" "zenoh-link-quic_datagram/uring" "zenoh-link-serial/uring" "zenoh-link-tcp/uring" "zenoh-link-tls/uring" "zenoh-link-udp/uring" "zenoh-link-unixpipe/uring" "zenoh-link-unixsock_stream/uring" "zenoh-link-vsock/uring" "zenoh-link-ws/uring" ];
           "zenoh-link-quic" = [ "dep:zenoh-link-quic" ];
           "zenoh-link-quic_datagram" = [ "dep:zenoh-link-quic_datagram" ];
           "zenoh-link-serial" = [ "dep:zenoh-link-serial" ];
@@ -18151,9 +18617,9 @@ rec {
       };
       "zenoh-link-commons" = rec {
         crateName = "zenoh-link-commons";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "08pnj72cx6pbglabc3baysbf58ya5khm6hny4hhgp6kqkd4mpq2v";
+        sha256 = "0p9jmbnsx9srkknr2y27fiys2f6q32z3q7k2r1rm3l129h5m4lkd";
         libName = "zenoh_link_commons";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -18173,6 +18639,11 @@ rec {
             optional = true;
           }
           {
+            name = "bytes";
+            packageId = "bytes";
+            optional = true;
+          }
+          {
             name = "flume";
             packageId = "flume";
           }
@@ -18183,6 +18654,16 @@ rec {
           {
             name = "quinn";
             packageId = "quinn";
+            optional = true;
+          }
+          {
+            name = "quinn-proto";
+            packageId = "quinn-proto";
+            optional = true;
+          }
+          {
+            name = "rcgen";
+            packageId = "rcgen";
             optional = true;
           }
           {
@@ -18204,7 +18685,7 @@ rec {
           }
           {
             name = "rustls-webpki";
-            packageId = "rustls-webpki 0.102.8";
+            packageId = "rustls-webpki";
             optional = true;
           }
           {
@@ -18245,7 +18726,7 @@ rec {
           }
           {
             name = "webpki-roots";
-            packageId = "webpki-roots 0.26.11";
+            packageId = "webpki-roots";
             optional = true;
           }
           {
@@ -18291,16 +18772,17 @@ rec {
           }
         ];
         features = {
-          "quic" = [ "dep:base64" "dep:quinn" "dep:rustls-pemfile" "dep:rustls-pki-types" "dep:secrecy" "dep:webpki-roots" "dep:x509-parser" "dep:zenoh-config" "tls" ];
+          "quic" = [ "dep:base64" "dep:bytes" "dep:quinn" "dep:quinn-proto" "dep:rcgen" "dep:rustls-pemfile" "dep:rustls-pki-types" "dep:secrecy" "dep:webpki-roots" "dep:x509-parser" "dep:zenoh-config" "tls" ];
           "tls" = [ "dep:rustls" "dep:rustls-webpki" ];
+          "unsecure_quic" = [ "quic" ];
         };
-        resolvedDefaultFeatures = [ "quic" "tls" ];
+        resolvedDefaultFeatures = [ "quic" "tls" "unsecure_quic" ];
       };
       "zenoh-link-quic" = rec {
         crateName = "zenoh-link-quic";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "1am4khp31f6c1wa0my44hv2gmyf7wznhbl9lm0xk2p80nx5h6s21";
+        sha256 = "0na7r3c2qjzijpvc105yxdxlshcshgjc9mvm3xil7f9bhg4fr7wf";
         libName = "zenoh_link_quic";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -18315,58 +18797,16 @@ rec {
             packageId = "async-trait";
           }
           {
-            name = "base64";
-            packageId = "base64 0.22.1";
-          }
-          {
-            name = "quinn";
-            packageId = "quinn";
-          }
-          {
-            name = "rustls";
-            packageId = "rustls";
-            usesDefaultFeatures = false;
-            features = [ "logging" "ring" "tls12" ];
-          }
-          {
-            name = "rustls-pemfile";
-            packageId = "rustls-pemfile";
-          }
-          {
             name = "rustls-webpki";
-            packageId = "rustls-webpki 0.102.8";
-          }
-          {
-            name = "secrecy";
-            packageId = "secrecy";
-            features = [ "alloc" "serde" ];
+            packageId = "rustls-webpki";
           }
           {
             name = "time";
             packageId = "time";
           }
           {
-            name = "tokio";
-            packageId = "tokio";
-            usesDefaultFeatures = false;
-            features = [ "fs" "io-util" "net" "sync" "time" ];
-          }
-          {
-            name = "tokio-util";
-            packageId = "tokio-util";
-            features = [ "rt" ];
-          }
-          {
             name = "tracing";
             packageId = "tracing";
-          }
-          {
-            name = "webpki-roots";
-            packageId = "webpki-roots 0.26.11";
-          }
-          {
-            name = "zenoh-config";
-            packageId = "zenoh-config";
           }
           {
             name = "zenoh-core";
@@ -18378,6 +18818,10 @@ rec {
             features = [ "quic" ];
           }
           {
+            name = "zenoh-link-quic_datagram";
+            packageId = "zenoh-link-quic_datagram";
+          }
+          {
             name = "zenoh-protocol";
             packageId = "zenoh-protocol";
             usesDefaultFeatures = false;
@@ -18387,18 +18831,15 @@ rec {
             packageId = "zenoh-result";
             usesDefaultFeatures = false;
           }
-          {
-            name = "zenoh-util";
-            packageId = "zenoh-util";
-          }
         ];
-
+        features = {
+        };
       };
       "zenoh-link-quic_datagram" = rec {
         crateName = "zenoh-link-quic_datagram";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "0lafg9hfzp4wq27m5bcrkji035x0nwlhh2d5cpycpbw3a95mjm5r";
+        sha256 = "1272kp8v87mk81mpfxz7kyr7rixpxvfvar386p58573i3ksapwqs";
         libName = "zenoh_link_quic_datagram";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -18413,28 +18854,12 @@ rec {
             packageId = "async-trait";
           }
           {
-            name = "quinn";
-            packageId = "quinn";
-          }
-          {
-            name = "rustls";
-            packageId = "rustls";
-            usesDefaultFeatures = false;
-            features = [ "logging" "ring" "tls12" ];
-          }
-          {
             name = "rustls-webpki";
-            packageId = "rustls-webpki 0.102.8";
+            packageId = "rustls-webpki";
           }
           {
             name = "time";
             packageId = "time";
-          }
-          {
-            name = "tokio";
-            packageId = "tokio";
-            usesDefaultFeatures = false;
-            features = [ "fs" "io-util" "net" "sync" "time" ];
           }
           {
             name = "tokio-util";
@@ -18464,18 +18889,15 @@ rec {
             packageId = "zenoh-result";
             usesDefaultFeatures = false;
           }
-          {
-            name = "zenoh-util";
-            packageId = "zenoh-util";
-          }
         ];
-
+        features = {
+        };
       };
       "zenoh-link-tcp" = rec {
         crateName = "zenoh-link-tcp";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "0ianknhwbga8v73r76f338spz85fr6rhg75n1xv508v80qsqv5iv";
+        sha256 = "1dsjamvhzim43rd6iknig8x6j2msz00ijq1v3nyprwg9bzah4isd";
         libName = "zenoh_link_tcp";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -18532,13 +18954,14 @@ rec {
             usesDefaultFeatures = false;
           }
         ];
-
+        features = {
+        };
       };
       "zenoh-link-tls" = rec {
         crateName = "zenoh-link-tls";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "0vsr3nx44kf02adjzmh714py5cizl3qxrshkaz3w87018jxa8458";
+        sha256 = "1i6nqhb7xz7s5lgxcg65yqd1bh5aizi45185hld84ca63gbmzrnc";
         libName = "zenoh_link_tls";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -18572,7 +18995,7 @@ rec {
           }
           {
             name = "rustls-webpki";
-            packageId = "rustls-webpki 0.102.8";
+            packageId = "rustls-webpki";
           }
           {
             name = "secrecy";
@@ -18615,7 +19038,7 @@ rec {
           }
           {
             name = "webpki-roots";
-            packageId = "webpki-roots 0.26.11";
+            packageId = "webpki-roots";
           }
           {
             name = "x509-parser";
@@ -18649,13 +19072,14 @@ rec {
             packageId = "zenoh-runtime";
           }
         ];
-
+        features = {
+        };
       };
       "zenoh-link-udp" = rec {
         crateName = "zenoh-link-udp";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "0r93dbgv9lb0pj4zb1r0nan9q6bp2fvww1izvg8b84y61ja8n5x4";
+        sha256 = "0jyz73z16099dn9chcb96j0n3z0963ybkch6nwlqpzhmayvffh5i";
         libName = "zenoh_link_udp";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -18712,6 +19136,11 @@ rec {
           {
             name = "zenoh-link-commons";
             packageId = "zenoh-link-commons";
+            features = [ "unsecure_quic" ];
+          }
+          {
+            name = "zenoh-link-quic_datagram";
+            packageId = "zenoh-link-quic_datagram";
           }
           {
             name = "zenoh-protocol";
@@ -18732,13 +19161,14 @@ rec {
             packageId = "zenoh-util";
           }
         ];
-
+        features = {
+        };
       };
       "zenoh-link-unixsock_stream" = rec {
         crateName = "zenoh-link-unixsock_stream";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "02r1bl270pf6h478287aalij1vmg1d2m60gc75c6vk2fkxdf2va8";
+        sha256 = "19q3czyy3q3ia6ghxlm26i92pnnq63qb2sr4d3353kksglwaslb1";
         libName = "zenoh_link_unixsock_stream";
         authors = [
           "Gabriele Baldoni <gabriele.baldoni@zettascale.tech>"
@@ -18802,13 +19232,14 @@ rec {
             packageId = "zenoh-runtime";
           }
         ];
-
+        features = {
+        };
       };
       "zenoh-link-ws" = rec {
         crateName = "zenoh-link-ws";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "1sgp8s25321xzcgw7wr5bb1hr0z6j1sp51l552n0d14b3fmkvdqw";
+        sha256 = "0sa0a4jfzy0mbaxa6cnxzn7wlzhr8pz8vii1bqwjdnp0p00p4c9y";
         libName = "zenoh_link_ws";
         authors = [
           "Gabriele Baldoni <gabriele.baldoni@zettascale.tech>"
@@ -18879,13 +19310,14 @@ rec {
             packageId = "zenoh-util";
           }
         ];
-
+        features = {
+        };
       };
       "zenoh-macros" = rec {
         crateName = "zenoh-macros";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "1jhahhkafpcfirimgij2c955l84pziwgnmm9yva0xqc7yrzg3grb";
+        sha256 = "1y3hppngvybbdabdg923ybzff262qssk1wbrgnyw3dkrzm1v70zl";
         procMacro = true;
         libName = "zenoh_macros";
         authors = [
@@ -18920,9 +19352,9 @@ rec {
       };
       "zenoh-plugin-trait" = rec {
         crateName = "zenoh-plugin-trait";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "0wkim6a82953ymdpi926mxlsh924k5lb6ly534gvxic5nnq731cn";
+        sha256 = "08afcah3q3hab9nsg2dcqihy775ww96qxrlfsq9p9yisys8z8mvx";
         libName = "zenoh_plugin_trait";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -18982,9 +19414,9 @@ rec {
       };
       "zenoh-protocol" = rec {
         crateName = "zenoh-protocol";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "073jgy85y93szcgk2lsh9319n4kkpw2r1gr4z3sm87w3a7pnd6l7";
+        sha256 = "0qgvq946gqgfqy5wd31dplxlvyrpla5fp3iwycklc16zhqlik4j4";
         libName = "zenoh_protocol";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -19027,6 +19459,10 @@ rec {
             usesDefaultFeatures = false;
           }
           {
+            name = "zenoh-macros";
+            packageId = "zenoh-macros";
+          }
+          {
             name = "zenoh-result";
             packageId = "zenoh-result";
             usesDefaultFeatures = false;
@@ -19051,9 +19487,9 @@ rec {
       };
       "zenoh-result" = rec {
         crateName = "zenoh-result";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "1gcl5zk69i29l5xy3dqgcriv5l5ipa4nsrd4906ksi2f6b9n9xg0";
+        sha256 = "1pd38y96z2cgkn4nikg51xlsrbq91a5qpl7j2jzwznc686i0qvcd";
         libName = "zenoh_result";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -19077,9 +19513,9 @@ rec {
       };
       "zenoh-runtime" = rec {
         crateName = "zenoh-runtime";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "1kwd6h8lz5bzcvgvcmmck47jpkdy3msk51ai8sqswsfl7zqwx9g3";
+        sha256 = "1ygr1a8jh1317367s7ksbnm5i9r158hb60y35g800czvv5pfms4i";
         libName = "zenoh_runtime";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -19129,9 +19565,9 @@ rec {
       };
       "zenoh-sync" = rec {
         crateName = "zenoh-sync";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "1qvh6a6576kizzkx3y2yijnjjl8vykfdqy57j1cwxdqza4ik38h4";
+        sha256 = "0azivn4x5fh90498k9kzd8l3sz92fbfi7yq3gf3nxpv1dcax4znm";
         libName = "zenoh_sync";
         authors = [
           "Luca Cominardi <luca.cominardi@zettascale.tech>"
@@ -19185,9 +19621,9 @@ rec {
       };
       "zenoh-task" = rec {
         crateName = "zenoh-task";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "0hafh73hd9g81mc1z5gkgxkc5zjsk7vmf2ggl8ihn509hihrgnca";
+        sha256 = "0448l3xvk1j72xiv1f0n7vc2jf0wkv6zrrlrkf6gywhwz301awc8";
         libName = "zenoh_task";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -19231,9 +19667,9 @@ rec {
       };
       "zenoh-transport" = rec {
         crateName = "zenoh-transport";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "0d0zc359kzxdhgnwf3siw4236x06lnchgz2n24b96q2mrlhlbg9a";
+        sha256 = "1vlk2hfw0z0k8jymdcyb8rs3djgwqdm7rhyn3d1wcsm5mkhf5fkj";
         libName = "zenoh_transport";
         authors = [
           "Julien Enoch <julien@enoch.fr>"
@@ -19256,16 +19692,16 @@ rec {
             packageId = "flume";
           }
           {
+            name = "futures";
+            packageId = "futures";
+          }
+          {
             name = "lazy_static";
             packageId = "lazy_static";
           }
           {
             name = "lz4_flex";
             packageId = "lz4_flex";
-          }
-          {
-            name = "paste";
-            packageId = "paste";
           }
           {
             name = "rand";
@@ -19379,8 +19815,11 @@ rec {
           "auth_pubkey" = [ "rsa" "transport_auth" ];
           "auth_usrpwd" = [ "transport_auth" ];
           "default" = [ "test" "transport_multilink" ];
+          "lockfree" = [ "dep:lockfree" ];
           "rsa" = [ "dep:rsa" ];
-          "shared-memory" = [ "zenoh-buffers/shared-memory" "zenoh-codec/shared-memory" "zenoh-protocol/shared-memory" "zenoh-shm" ];
+          "shared-memory" = [ "lockfree" "static_init" "zenoh-buffers/shared-memory" "zenoh-codec/shared-memory" "zenoh-protocol/shared-memory" "zenoh-shm" "zenoh-stats?/shared-memory" ];
+          "static_init" = [ "dep:static_init" ];
+          "stats" = [ "zenoh-stats" ];
           "transport_multilink" = [ "auth_pubkey" ];
           "transport_quic" = [ "zenoh-link/transport_quic" ];
           "transport_quic_datagram" = [ "zenoh-link/transport_quic_datagram" ];
@@ -19393,15 +19832,18 @@ rec {
           "transport_vsock" = [ "zenoh-link/transport_vsock" ];
           "transport_ws" = [ "zenoh-link/transport_ws" ];
           "unstable" = [ "zenoh-config/unstable" "zenoh-protocol/unstable" ];
+          "uring" = [ "zenoh-link/uring" "zenoh-uring" ];
           "zenoh-shm" = [ "dep:zenoh-shm" ];
+          "zenoh-stats" = [ "dep:zenoh-stats" ];
+          "zenoh-uring" = [ "dep:zenoh-uring" ];
         };
-        resolvedDefaultFeatures = [ "auth_pubkey" "auth_usrpwd" "rsa" "transport_auth" "transport_compression" "transport_multilink" "transport_quic" "transport_quic_datagram" "transport_tcp" "transport_tls" "transport_udp" "transport_unixsock-stream" "transport_ws" ];
+        resolvedDefaultFeatures = [ "auth_pubkey" "auth_usrpwd" "rsa" "transport_auth" "transport_compression" "transport_multilink" "transport_quic" "transport_quic_datagram" "transport_tcp" "transport_tls" "transport_udp" "transport_unixsock-stream" "transport_ws" "unstable" ];
       };
       "zenoh-util" = rec {
         crateName = "zenoh-util";
-        version = "1.6.2";
+        version = "1.10.1";
         edition = "2021";
-        sha256 = "178aick8x19yk5h96zwdy2ahzr6cgh353haqyag5r4yhkqakd9s2";
+        sha256 = "0izrvm0wgyia7maabfvh82mpvjq45g325k4sb3cvj9i0qvf77923";
         libName = "zenoh_util";
         authors = [
           "Luca Cominardi <luca.cominardi@zettascale.tech>"
@@ -19449,8 +19891,8 @@ rec {
           }
           {
             name = "schemars";
-            packageId = "schemars 0.8.22";
-            features = [ "either" ];
+            packageId = "schemars 1.2.3";
+            features = [ "either1" ];
           }
           {
             name = "serde";
@@ -19503,9 +19945,9 @@ rec {
       };
       "zenoh-web-rtc" = rec {
         crateName = "zenoh-web-rtc";
-        version = "0.21.0-zw.5";
+        version = "0.21.0-zw.6";
         edition = "2024";
-        sha256 = "0wk11s4ypi3wgfdw2893f87yddxyl6g344rnbxny60y333bqksyc";
+        sha256 = "0gncnpm26bgjn4i9zh29cw82lvm51szly619yizsb0l5g7h2j2nc";
         libName = "rtc";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -19661,9 +20103,9 @@ rec {
       };
       "zenoh-web-rtc-datachannel" = rec {
         crateName = "zenoh-web-rtc-datachannel";
-        version = "0.21.0-zw.5";
+        version = "0.21.0-zw.6";
         edition = "2024";
-        sha256 = "1a9x7ab8mr1mxnixqghifsxkfca0mivr2dmk9vfh50ly36zkfg29";
+        sha256 = "0xg8pzsdxxjsysf5xi1gwvwvhn7d10xnpcz81ncsqhfqmhvl561f";
         libName = "rtc_datachannel";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -19698,9 +20140,9 @@ rec {
       };
       "zenoh-web-rtc-sctp" = rec {
         crateName = "zenoh-web-rtc-sctp";
-        version = "0.21.0-zw.5";
+        version = "0.21.0-zw.6";
         edition = "2024";
-        sha256 = "000xb1rlky2q6lj9gznfhx6x98cpn38b4jdqp5hjj6czz22mzpjd";
+        sha256 = "0xn3z9wk3kdrw5xc1nsdn4lzc935ww007mmab23d2g0j3gv65l4z";
         libName = "rtc_sctp";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -19746,9 +20188,9 @@ rec {
       };
       "zenoh-web-rtc-srtp" = rec {
         crateName = "zenoh-web-rtc-srtp";
-        version = "0.21.0-zw.5";
+        version = "0.21.0-zw.6";
         edition = "2024";
-        sha256 = "1hdpxrgncjw2yxcm5gsyfs781r5cakfbp5wm2ird1c6q9xbqmdaw";
+        sha256 = "06lz5i0cxhjfb27arxx5jzxxczl6wq6wva89147gfb3dfd609w00";
         libName = "rtc_srtp";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -19795,9 +20237,9 @@ rec {
       };
       "zenoh-web-webrtc" = rec {
         crateName = "zenoh-web-webrtc";
-        version = "0.21.0-zw.5";
+        version = "0.21.0-zw.6";
         edition = "2024";
-        sha256 = "1adv3n7winp3zg8s0ji0xnvi5fiyr74ih32lmh32m8v45j70w1y9";
+        sha256 = "0vqfbq4x7l0k8fqx5dqfy1sa06swhk6kj3mvygv6y6c9rjryklil";
         libName = "webrtc";
         authors = [
           "Rain Liu <yliu@webrtc.rs>"
@@ -19866,27 +20308,69 @@ rec {
         };
         resolvedDefaultFeatures = [ "crypto-ring" "default" "runtime-tokio" ];
       };
-      "zerocopy" = rec {
+      "zerocopy 0.7.35" = rec {
         crateName = "zerocopy";
-        version = "0.8.59";
-        edition = "2021";
-        sha256 = "1jq0z0rxrmpzfrvkj3z5gb1anaxczzdiv43k67ay6yr2v7rjpybd";
+        version = "0.7.35";
+        edition = "2018";
+        sha256 = "1w36q7b9il2flg0qskapgi9ymgg7p985vniqd09vi0mwib8lz6qv";
+        authors = [
+          "Joshua Liebow-Feeser <joshlf@google.com>"
+        ];
         dependencies = [
           {
+            name = "byteorder";
+            packageId = "byteorder";
+            optional = true;
+            usesDefaultFeatures = false;
+          }
+          {
             name = "zerocopy-derive";
-            packageId = "zerocopy-derive";
+            packageId = "zerocopy-derive 0.7.35";
             optional = true;
           }
           {
             name = "zerocopy-derive";
-            packageId = "zerocopy-derive";
+            packageId = "zerocopy-derive 0.7.35";
             target = { target, features }: false;
           }
         ];
         devDependencies = [
           {
             name = "zerocopy-derive";
-            packageId = "zerocopy-derive";
+            packageId = "zerocopy-derive 0.7.35";
+          }
+        ];
+        features = {
+          "__internal_use_only_features_that_work_on_stable" = [ "alloc" "derive" "simd" ];
+          "byteorder" = [ "dep:byteorder" ];
+          "default" = [ "byteorder" ];
+          "derive" = [ "zerocopy-derive" ];
+          "simd-nightly" = [ "simd" ];
+          "zerocopy-derive" = [ "dep:zerocopy-derive" ];
+        };
+        resolvedDefaultFeatures = [ "byteorder" "default" "derive" "zerocopy-derive" ];
+      };
+      "zerocopy 0.8.63" = rec {
+        crateName = "zerocopy";
+        version = "0.8.63";
+        edition = "2021";
+        sha256 = "1n1fm40mq4adw83hvn56j6rhnph0lldccx11jq01l6863f7izzp5";
+        dependencies = [
+          {
+            name = "zerocopy-derive";
+            packageId = "zerocopy-derive 0.8.63";
+            optional = true;
+          }
+          {
+            name = "zerocopy-derive";
+            packageId = "zerocopy-derive 0.8.63";
+            target = { target, features }: false;
+          }
+        ];
+        devDependencies = [
+          {
+            name = "zerocopy-derive";
+            packageId = "zerocopy-derive 0.8.63";
           }
         ];
         features = {
@@ -19898,11 +20382,37 @@ rec {
         };
         resolvedDefaultFeatures = [ "simd" ];
       };
-      "zerocopy-derive" = rec {
+      "zerocopy-derive 0.7.35" = rec {
         crateName = "zerocopy-derive";
-        version = "0.8.59";
+        version = "0.7.35";
+        edition = "2018";
+        sha256 = "0gnf2ap2y92nwdalzz3x7142f2b83sni66l39vxp2ijd6j080kzs";
+        procMacro = true;
+        libName = "zerocopy_derive";
+        authors = [
+          "Joshua Liebow-Feeser <joshlf@google.com>"
+        ];
+        dependencies = [
+          {
+            name = "proc-macro2";
+            packageId = "proc-macro2";
+          }
+          {
+            name = "quote";
+            packageId = "quote";
+          }
+          {
+            name = "syn";
+            packageId = "syn 2.0.119";
+          }
+        ];
+
+      };
+      "zerocopy-derive 0.8.63" = rec {
+        crateName = "zerocopy-derive";
+        version = "0.8.63";
         edition = "2021";
-        sha256 = "10pc78vxhr6lqk71yvm1aqv1h2pd6czrqgkc9570hpghya634kxc";
+        sha256 = "0zqc4g3yf378dkbsr68h1jjx3n0d4k4zvnxf83bv8gr9hfnd6fl6";
         procMacro = true;
         libName = "zerocopy_derive";
         dependencies = [
@@ -19972,7 +20482,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             features = [ "fold" "visit" ];
           }
           {
@@ -19984,9 +20494,9 @@ rec {
       };
       "zeroize" = rec {
         crateName = "zeroize";
-        version = "1.9.0";
+        version = "1.9.1";
         edition = "2024";
-        sha256 = "0kpnij2v1ig6g2mhc0bnci0lrdfdhiq40afbc0fahajqc9jiag71";
+        sha256 = "0yb8iykihpl3hfw5c4silw2lklpfxajkaa9yj1qw6jsy5hwq8c71";
         authors = [
           "The RustCrypto Project Developers"
         ];
@@ -20041,9 +20551,9 @@ rec {
       };
       "zerovec" = rec {
         crateName = "zerovec";
-        version = "0.11.8";
+        version = "0.11.9";
         edition = "2021";
-        sha256 = "1n3xlvyba8riys9s8awy4xp533phqycr78nbsmvdkh86g3hn815v";
+        sha256 = "0h3amsfmvqx93grkpy576z5r7nwfxx9bvvd8gq66g8g9rycjg2pm";
         authors = [
           "The ICU4X Project Developers"
         ];
@@ -20087,9 +20597,9 @@ rec {
       };
       "zerovec-derive" = rec {
         crateName = "zerovec-derive";
-        version = "0.11.6";
+        version = "0.11.7";
         edition = "2021";
-        sha256 = "1ni5j8v99x3fcf3l8kp64b7aq4vf8y22jshfq74xs9mxkp1nzprl";
+        sha256 = "0ypr1gq2nvb4mvwawcgyknbn408dsjcy3qhsrllxjf3pykdksx63";
         procMacro = true;
         libName = "zerovec_derive";
         authors = [
@@ -20106,7 +20616,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.6";
+            packageId = "syn 3.0.10";
             features = [ "extra-traits" ];
           }
         ];
@@ -20143,9 +20653,9 @@ rec {
       };
       "zstd" = rec {
         crateName = "zstd";
-        version = "0.13.3";
+        version = "0.13.4";
         edition = "2018";
-        sha256 = "12n0h4w9l526li7jl972rxpyf012jw3nwmji2qbjghv9ll8y67p9";
+        sha256 = "0myijz21sbh8vxgg2g96rh4fvim6glx93z790qbanlfj68qjrc6d";
         authors = [
           "Alexandre Bury <alexandre.bury@gmail.com>"
         ];
@@ -20176,9 +20686,9 @@ rec {
       };
       "zstd-safe" = rec {
         crateName = "zstd-safe";
-        version = "7.3.0";
+        version = "7.4.0";
         edition = "2018";
-        sha256 = "10kq3hik4yhm9n6ar9d02i3xm3llrnz402n8z7vdkfbdmd4hdn34";
+        sha256 = "00wv2nny4kxskf1bikddki8kd58casx185q5a66qvppmd13a13hw";
         libName = "zstd_safe";
         authors = [
           "Alexandre Bury <alexandre.bury@gmail.com>"
@@ -20210,10 +20720,10 @@ rec {
       };
       "zstd-sys" = rec {
         crateName = "zstd-sys";
-        version = "2.1.0+zstd.1.5.7";
+        version = "2.1.2+zstd.1.5.7";
         edition = "2018";
         links = "zstd";
-        sha256 = "187fx3m1v51rb9invjli5fkllhrz778brg5k18q73vn3gq1aiw0f";
+        sha256 = "1lsfr0hj9cp42lnfsnfriqcg1yvpj4jbbnxvnz5j68rvajfdl6j8";
         libName = "zstd_sys";
         authors = [
           "Alexandre Bury <alexandre.bury@gmail.com>"

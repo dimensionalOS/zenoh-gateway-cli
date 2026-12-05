@@ -67,6 +67,7 @@ page's origin) and `?client=<module url>` (another build of the client).
 | `--serve <dir>` | | serve a directory (`/` → `index.html`), live-editable on disk |
 | `--cert <pem>`, `--key <pem>` | none (plain HTTP) | serve HTTPS with this certificate chain and private key, so tokens never cross the network in the clear |
 | `--max-bandwidth-bytes-per-sec <n>` | none | cap every browser's budget below its estimate (known-slow link, tests) |
+| `--debug-log <path>` | off | record both sides of every connection (round trips, heartbeats, topic rates, Wi-Fi, flags) to a JSON-lines file; summarize with the gateway repo's `bin/debug_report` |
 | `--auth-file <file>` | none (anyone may do anything) | require a token: json5 map of tokens to grants, see [Auth](#auth) |
 | `--slowest-lease-heartbeat-allowed <secs>` | 60 | refuse a lease to a browser whose heartbeat deadline (`heartbeatMisses / heartbeatHz`) is longer: a frozen page keeps its leases that long |
 | `--ice-server <url>` | none | STUN/TURN for both ends, e.g. `stun:stun.l.google.com:19302`, `turn:user:pass@relay.example:3478`; repeatable |

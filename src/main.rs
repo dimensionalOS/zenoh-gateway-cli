@@ -82,6 +82,10 @@ struct Cli {
     /// Serve no HTTP (no --port listener): signalling only over zenoh (needs --zenoh-signalling).
     #[arg(long, requires = "zenoh_signalling")]
     no_http: bool,
+    /// Record every connection, both the gateway's and the page's side, into a JSON-lines debug log at <path> (a file,
+    /// or a directory to make one in): round trips, heartbeats, topic rates, Wi-Fi, and flags for what shouldn't happen.
+    #[arg(long, value_name = "PATH")]
+    debug_log: Option<PathBuf>,
 }
 
 /// `--auth-file`: `{ tokens: { "<token>": "read" | "write" | "lease" | <grant> }, leaseGroups: { "<group>": ["<key expr>"] } }`.
@@ -235,6 +239,9 @@ async fn main() -> anyhow::Result<()> {
     }
     if let (Some(cert), Some(key)) = (cli.cert, cli.key) {
         builder = builder.tls_files(cert, key);
+    }
+    if let Some(path) = &cli.debug_log {
+        builder = builder.debug_log(path);
     }
     if let Some(cap) = cli.max_bandwidth_bytes_per_sec {
         builder = builder.max_bandwidth_bytes_per_sec(cap);
